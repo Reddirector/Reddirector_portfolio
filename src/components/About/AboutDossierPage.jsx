@@ -98,6 +98,19 @@ export default function AboutDossierPage({ onBackToHome }) {
             GitHub ↗
           </a>
         </div>
+        {/* Mobile Quick-Jump Strip */}
+        <nav className="md:hidden flex items-center gap-4 overflow-x-auto border-t border-black/10 px-6 py-2 font-mono text-[10px] uppercase tracking-[0.14em]" aria-label="Mobile dossier sections">
+          {DOSSIER_NAV.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => jumpTo(item.id)}
+              className={`shrink-0 py-0.5 ${activeId === item.id ? 'text-[#C8102E] font-bold' : 'text-black/65'}`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
         <div className="h-[2px] w-full bg-black/5" aria-hidden="true">
           <div className="h-full bg-[#C8102E] transition-[width] duration-75" style={{ width: `${scrollPct}%` }} />
         </div>

@@ -538,25 +538,25 @@ function Hero({ shown }) {
       onMouseLeave={() => setTilt({ x: 0, y: 0 })}
       className="sumie-washi-bg relative isolate flex min-h-[min(100svh,880px)] flex-col justify-between overflow-hidden text-[#0A0A0A] pt-20"
     >
-      <div className="mx-auto my-auto grid w-full max-w-7xl items-center gap-8 px-6 py-8 md:grid-cols-12 sm:px-10 lg:px-16">
-        {/* Left Column: Editorial Typography + Vertical Hanko Spine (cols 1-6) */}
-        <div className="relative z-10 min-w-0 md:col-span-6 flex gap-5 sm:gap-7">
-          {/* Vertical Hindi Shlok Spine */}
-          <div className="hidden sm:flex flex-col items-center gap-3 pt-2 shrink-0" aria-hidden="true">
-            <span className="sumie-hanko h-7 w-7 text-[0.75rem]">ॐ</span>
-            <span className="h-8 w-[1px] bg-black/25" />
-            <span className="sumie-vertical font-sans text-[0.72rem] tracking-[0.12em] text-black/65">
+      <div className="mx-auto my-auto grid w-full max-w-7xl items-center gap-8 px-4 py-8 md:grid-cols-12 sm:px-10 lg:px-16">
+        {/* Left Column: Editorial Typography + Vertical Sanskrit Shlok Spine (cols 1-6) */}
+        <div className="relative z-10 min-w-0 md:col-span-6 flex gap-3.5 sm:gap-7">
+          {/* Vertical Sanskrit Shlok Spine (visible on all screen sizes) */}
+          <div className="flex flex-col items-center gap-2 sm:gap-3 pt-1 sm:pt-2 shrink-0" aria-hidden="true">
+            <span className="sumie-hanko h-6 w-6 sm:h-7 sm:w-7 text-[0.65rem] sm:text-[0.75rem]">ॐ</span>
+            <span className="h-6 sm:h-8 w-[1px] bg-black/25" />
+            <span className="sumie-vertical font-sans text-[0.62rem] sm:text-[0.72rem] tracking-[0.1em] sm:tracking-[0.12em] text-black/70">
               कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।
             </span>
           </div>
 
-          <div className="min-w-0">
-            <div className="hero-stagger inline-flex items-center gap-2.5 border border-black/15 bg-white/85 px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-[#0A0A0A]">
-              <span className="sumie-live-dot h-2 w-2 rounded-full bg-[#C8102E]" aria-hidden="true" />
-              <span>Aditya Kumar Singh · AI and ML Engineer</span>
+          <div className="min-w-0 flex-1">
+            <div className="hero-stagger inline-flex items-center gap-2 border border-black/15 bg-white/85 px-2.5 sm:px-3 py-1 font-mono text-[0.58rem] sm:text-[0.65rem] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#0A0A0A] max-w-full">
+              <span className="sumie-live-dot h-2 w-2 rounded-full bg-[#C8102E] shrink-0" aria-hidden="true" />
+              <span className="truncate">Aditya Kumar Singh · AI and ML Engineer</span>
             </div>
 
-            <h1 className="hero-name hero-stagger mt-5 font-display text-[clamp(3.6rem,8vw,7.2rem)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-[#0A0A0A]">
+            <h1 className="hero-name hero-stagger mt-4 sm:mt-5 font-display text-[clamp(2.75rem,10vw,7.2rem)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-[#0A0A0A]">
               <span className="block">Red</span>
               <span className="block text-[#C8102E]">Director.</span>
             </h1>
@@ -602,11 +602,11 @@ function Hero({ shown }) {
 
       {/* Bottom 3-System Ink Index Strip */}
       <div className="w-full border-t border-black/15 bg-white/85 backdrop-blur-sm">
-        <div className="mx-auto grid max-w-7xl grid-cols-3 divide-x divide-black/10 px-6 sm:px-10 lg:px-16">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-black/10 px-4 sm:px-10 lg:px-16">
           {[
             ['01', 'Orchestration Engine', '0 / 5,400 G8 Dups', '#system-01'],
             ['02', 'SAE Reproduction', '0.897562 Cosine', '#system-02'],
-            ['03', 'ValtSky Vault', '< 28 MB RAM', '#system-03'],
+            ['03', 'ValtSky Vault', '< 32 MB RAM', '#system-03'],
           ].map(([num, title, stat, target]) => (
             <a
               key={num}
@@ -1736,7 +1736,7 @@ function Contact() {
           </div>
         </div>
 
-        <h2 className="font-display mt-10 text-[clamp(3rem,8.5vw,7.5rem)] font-black uppercase leading-[0.82] tracking-[-0.045em] text-[#0A0A0A]">
+        <h2 className="font-display mt-10 text-[clamp(2.6rem,8.5vw,7.5rem)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-[#0A0A0A]">
           Let&apos;s build<br />
           <span className="text-[#C8102E]">something real.</span>
         </h2>

@@ -351,14 +351,15 @@ export default function ValtSkyTelemetryLoom() {
         </div>
       </div>
 
-      {/* Main Fixed-Height Schematic Viewport */}
-      <div
-        className="relative h-[360px] overflow-hidden"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(10,10,10,0.09) 1px, transparent 1px)',
-          backgroundSize: '24px 24px',
-        }}
-      >
+      {/* Main Responsive Schematic Viewport (scrolls cleanly on narrow phones without squishing) */}
+      <div className="overflow-x-auto">
+        <div
+          className="relative min-w-[680px] h-[300px] sm:h-[360px] overflow-hidden"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(10,10,10,0.09) 1px, transparent 1px)',
+            backgroundSize: '24px 24px',
+          }}
+        >
         {/* Layer 1: Static Blueprint SVG */}
         <svg
           viewBox="0 0 960 360"
@@ -459,10 +460,11 @@ export default function ValtSkyTelemetryLoom() {
             />
           ))}
         </div>
+        </div>
       </div>
 
       {/* Fixed-Height Single-Line Caption Strip */}
-      <div className="h-[38px] border-t border-black/15 bg-white px-4 flex items-center justify-between gap-4 overflow-hidden">
+      <div className="min-h-[38px] py-1.5 border-t border-black/15 bg-white px-4 flex items-center justify-between gap-4 overflow-hidden">
         <p className="truncate font-serif text-xs sm:text-sm text-black/80">
           {STAGE_CAPTIONS[hoverCol]}
         </p>
@@ -472,8 +474,8 @@ export default function ValtSkyTelemetryLoom() {
       </div>
 
       {/* Bottom Interactive Control Bar */}
-      <div className="h-[56px] border-t border-[#0A0A0A] bg-white px-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+      <div className="min-h-[56px] py-2.5 border-t border-[#0A0A0A] bg-white px-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={injectPhoto}
@@ -485,7 +487,7 @@ export default function ValtSkyTelemetryLoom() {
           <button
             type="button"
             onClick={() => setDualLane((v) => !v)}
-            className="h-[32px] w-[250px] border border-[#0A0A0A] bg-white text-[11px] font-bold uppercase tracking-wider text-[#0A0A0A] hover:bg-[#FAF8F5] transition-colors tabular-nums"
+            className="h-[32px] w-full sm:w-[250px] border border-[#0A0A0A] bg-white px-3 text-[11px] font-bold uppercase tracking-wider text-[#0A0A0A] hover:bg-[#FAF8F5] transition-colors tabular-nums"
           >
             {dualLane ? 'Compare: Fast Split Lanes' : 'Compare: Slow Single Line'}
           </button>
