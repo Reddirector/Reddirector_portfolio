@@ -324,11 +324,11 @@ export default function ValtSkyTelemetryLoom() {
       className="w-full bg-[#FAF8F5] border-[1.5px] border-[#0A0A0A] shadow-[6px_6px_0px_#C8102E] select-none font-mono text-xs text-[#0A0A0A]"
       style={{ contain: 'layout style' }}
     >
-      {/* Top Fixed-Height Layman Telemetry Header */}
-      <div className="h-[52px] border-b border-[#0A0A0A] bg-white px-4 flex items-center justify-between gap-3">
+      {/* Top Responsive Telemetry Header */}
+      <div className="min-h-[52px] py-2 border-b border-[#0A0A0A] bg-white px-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="sumie-live-dot h-2 w-2 rounded-full bg-[#C8102E] shrink-0" />
-          <span className="truncate text-[11px] font-bold uppercase tracking-[0.12em]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.12em] leading-snug">
             HOW VALTSKY BACKS UP YOUR PHOTOS &amp; VIDEOS
           </span>
         </div>
@@ -463,9 +463,9 @@ export default function ValtSkyTelemetryLoom() {
         </div>
       </div>
 
-      {/* Fixed-Height Single-Line Caption Strip */}
-      <div className="min-h-[38px] py-1.5 border-t border-black/15 bg-white px-4 flex items-center justify-between gap-4 overflow-hidden">
-        <p className="truncate font-serif text-xs sm:text-sm text-black/80">
+      {/* Responsive Caption Strip */}
+      <div className="min-h-[38px] py-2 border-t border-black/15 bg-white px-4 flex flex-wrap items-center justify-between gap-2">
+        <p className="font-serif text-xs sm:text-sm text-black/80 leading-snug">
           {STAGE_CAPTIONS[hoverCol]}
         </p>
         <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-[0.12em] text-[#C8102E] shrink-0">

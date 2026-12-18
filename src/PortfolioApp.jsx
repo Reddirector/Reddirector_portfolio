@@ -551,12 +551,12 @@ function Hero({ shown }) {
           </div>
 
           <div className="min-w-0 flex-1">
-            <div className="hero-stagger inline-flex items-center gap-2 border border-black/15 bg-white/85 px-2.5 sm:px-3 py-1 font-mono text-[0.58rem] sm:text-[0.65rem] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#0A0A0A] max-w-full">
+            <div className="hero-stagger inline-flex items-center gap-2 border border-black/15 bg-white/85 px-2.5 sm:px-3 py-1 font-mono text-[0.6rem] sm:text-[0.65rem] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#0A0A0A] max-w-full">
               <span className="sumie-live-dot h-2 w-2 rounded-full bg-[#C8102E] shrink-0" aria-hidden="true" />
-              <span className="truncate">Aditya Kumar Singh · AI and ML Engineer</span>
+              <span className="leading-snug">Aditya Kumar Singh · AI and ML Engineer</span>
             </div>
 
-            <h1 className="hero-name hero-stagger mt-4 sm:mt-5 font-display text-[clamp(2.75rem,10vw,7.2rem)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-[#0A0A0A]">
+            <h1 className="hero-name hero-stagger mt-4 sm:mt-5 font-display text-[clamp(2.25rem,9vw,7.2rem)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-[#0A0A0A] break-words">
               <span className="block">Red</span>
               <span className="block text-[#C8102E]">Director.</span>
             </h1>
@@ -616,7 +616,7 @@ function Hero({ shown }) {
               <span className="absolute inset-x-0 top-0 h-[2px] bg-[#C8102E] scale-x-0 transition-transform duration-200 origin-left group-hover:scale-x-100" aria-hidden="true" />
               <div className="min-w-0">
                 <span className="block font-mono text-[0.6rem] font-bold text-[#C8102E] tabular-nums">{num}</span>
-                <span className="block truncate font-serif text-xs sm:text-sm font-bold tracking-normal">{title}</span>
+                <span className="block font-serif text-xs sm:text-sm font-bold tracking-normal">{title}</span>
               </div>
               <span className="hidden lg:inline font-mono text-[0.6rem] opacity-55 shrink-0 tabular-nums">
                 {stat} <span className="inline-block transition-transform duration-150 group-hover:translate-x-0.5">→</span>
@@ -1625,7 +1625,7 @@ function Method() {
                 </div>
               </div>
 
-              <div className="mt-6 grid grid-cols-3 gap-2 pt-4 border-t border-black/15" role="group" aria-label="Choose a case">
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-2 pt-4 border-t border-black/15" role="group" aria-label="Choose a case">
                 {methodPhases.map((item, index) => (
                   <button
                     type="button"
@@ -1639,7 +1639,7 @@ function Method() {
                     key={item.project}
                   >
                     <span className={`block font-mono text-[0.58rem] ${phaseIndex === index ? 'text-[#E5484D]' : 'text-black/45'}`}>0{index + 1}</span>
-                    <span className="mt-0.5 block truncate font-display text-sm font-bold">{item.project}</span>
+                    <span className="mt-0.5 block font-serif text-xs sm:text-sm font-bold leading-snug">{item.project}</span>
                   </button>
                 ))}
               </div>
@@ -1736,7 +1736,7 @@ function Contact() {
           </div>
         </div>
 
-        <h2 className="font-display mt-10 text-[clamp(2.6rem,8.5vw,7.5rem)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-[#0A0A0A]">
+        <h2 className="font-display mt-10 text-[clamp(2.2rem,8vw,7.5rem)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-[#0A0A0A] break-words">
           Let&apos;s build<br />
           <span className="text-[#C8102E]">something real.</span>
         </h2>
