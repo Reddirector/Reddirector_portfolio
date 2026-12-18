@@ -1,0 +1,106 @@
+/* Sumi-e Ronin Living Archive — Strictly Black (#0A0A0A), Crimson (#C8102E / #E5484D), White (#FFFFFF) */
+
+.sumie-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.sumie-hanko {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #C8102E;
+  color: #C8102E;
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  user-select: none;
+}
+
+.sumie-washi-bg {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(rgba(10, 10, 10, 0.045) 1px, transparent 1px),
+    radial-gradient(circle at 82% 24%, rgba(200, 16, 46, 0.045), transparent 52%);
+  background-size: 28px 28px, 100% 100%;
+}
+
+.sumie-ink-frame {
+  border: 1.5px solid #0a0a0a;
+  box-shadow: 7px 7px 0 #C8102E;
+  transition: transform 280ms cubic-bezier(0.2, 0, 0, 1), box-shadow 280ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (hover: hover) {
+  .sumie-ink-frame:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 10px 10px 0 #C8102E;
+  }
+}
+
+.sumie-portal-ring {
+  position: relative;
+  border-radius: 9999px;
+  border: 1.5px solid #0a0a0a;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  transition: transform 400ms cubic-bezier(0.2, 0, 0, 1), border-color 250ms ease;
+}
+
+@media (hover: hover) {
+  .sumie-portal-ring:hover {
+    transform: scale(1.03);
+    border-color: #C8102E;
+  }
+}
+
+/* Typographic polish & zero-CLS stability across the Living Archive */
+html {
+  scrollbar-gutter: stable;
+}
+
+.project-overlay {
+  scrollbar-gutter: stable;
+}
+
+.portfolio-root {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.portfolio-root h1,
+.portfolio-root h2,
+.portfolio-root h3 {
+  text-wrap: balance;
+}
+
+.portfolio-root p {
+  text-wrap: pretty;
+}
+
+/* Ensure secondary ink labels stay crisp and legible */
+.portfolio-root .text-black\/45,
+.portfolio-root .text-black\/50 {
+  color: rgba(10, 10, 10, 0.68);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes sumie-pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.sumie-live-dot {
+  animation: sumie-pulse-dot 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sumie-live-dot {
+    animation: none;
+  }
+}

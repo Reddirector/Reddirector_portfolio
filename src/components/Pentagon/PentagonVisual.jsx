@@ -4,80 +4,11 @@ const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia('(
 
 export default function PentagonVisual() {
   const canvasRef = useRef(null)
-  const iframeRef = useRef(null)
-  const sketchfabApiRef = useRef(null)
   const [isSpinning, setIsSpinning] = useState(true)
-
-  // Sketchfab 3D Model API Initialization & Background Calibration
-  useEffect(() => {
-    let unmounted = false
-
-    const initSketchfab = () => {
-      if (!iframeRef.current || !window.Sketchfab) return
-      const client = new window.Sketchfab('1.12.1', iframeRef.current)
-      client.init('2df234ff65b0483fb5b5e15e40efa65d', {
-        autostart: 1,
-        autospin: 0.2,
-        transparent: 1,
-        ui_controls: 0,
-        ui_infos: 0,
-        ui_watermark: 0,
-        ui_help: 0,
-        ui_settings: 0,
-        ui_inspector: 0,
-        ui_annotations: 0,
-        ui_hint: 0,
-        scrollwheel: 0,
-        dnt: 1,
-        annotations_visible: 0,
-        annotation_tooltip_visible: 0,
-        success: (api) => {
-          if (unmounted) return
-          sketchfabApiRef.current = api
-          api.start()
-          api.addEventListener('viewerready', () => {
-            if (unmounted) return
-            // Set 3D viewport background seamlessly to container's pitch-dark tone #070405
-            if (typeof api.setBackground === 'function') api.setBackground({ color: [0.027, 0.016, 0.02] })
-            if (typeof api.setAutospin === 'function') api.setAutospin(0.2)
-          })
-        },
-        error: (err) => {
-          console.warn('Sketchfab viewer init fallback:', err)
-        },
-      })
-    }
-
-    if (!window.Sketchfab) {
-      const script = document.createElement('script')
-      script.src = 'https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js'
-      script.async = true
-      script.onload = () => {
-        if (!unmounted) initSketchfab()
-      }
-      document.head.appendChild(script)
-    } else {
-      initSketchfab()
-    }
-
-    return () => {
-      unmounted = true
-      sketchfabApiRef.current = null
-    }
-  }, [])
 
   const toggleSpin = (e) => {
     if (e && e.stopPropagation) e.stopPropagation()
-    if (!sketchfabApiRef.current) return
-    const nextState = !isSpinning
-    setIsSpinning(nextState)
-    if (nextState) {
-      if (typeof sketchfabApiRef.current?.setAutospin === 'function') sketchfabApiRef.current.setAutospin(0.2)
-      if (typeof sketchfabApiRef.current?.resume === 'function') sketchfabApiRef.current.resume()
-    } else {
-      if (typeof sketchfabApiRef.current?.setAutospin === 'function') sketchfabApiRef.current.setAutospin(0)
-      if (typeof sketchfabApiRef.current?.pause === 'function') sketchfabApiRef.current.pause()
-    }
+    setIsSpinning((prev) => !prev)
   }
 
   useEffect(() => {
@@ -444,21 +375,15 @@ export default function PentagonVisual() {
         </div>
       </div>
 
-      {/* Main Interactive Cosmic Screen (Entire Container Coverage) */}
+      {/* Main Interactive Neural Core Screen */}
       <div className="relative flex-1 w-full h-full min-h-0 sm:min-h-[16rem] flex items-center justify-center overflow-hidden">
-        {/* Customized Interactive 3D Sketchfab Brain Model (Layer 1 - Interactive) */}
-        <div className="sketchfab-brain-wrapper absolute inset-0 flex items-center justify-center z-10">
-          <iframe
-            ref={iframeRef}
-            title="Plastinated Human Brain 3D Model"
-            className="sketchfab-brain-iframe w-full h-full border-0"
-            src="https://sketchfab.com/models/2df234ff65b0483fb5b5e15e40efa65d/embed?autostart=1&autospin=0.2&transparent=1&ui_theme=dark&ui_infos=0&ui_controls=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_inspector=0&ui_annotations=0&ui_hint=0&scrollwheel=0&dnt=1&annotations_visible=0&annotation_tooltip_visible=0"
-            allow="autoplay; fullscreen; xr-spatial-tracking"
-            loading="lazy"
-          />
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-10" aria-hidden="true">
+          <div className={`h-40 w-40 rounded-full border border-red-500/35 ${isSpinning ? 'animate-spin' : ''}`} style={{ animationDuration: '28s' }} />
+          <div className="absolute h-28 w-28 rounded-full border border-dashed border-white/20" />
+          <div className="absolute h-10 w-10 rounded-full bg-red-600/25 border border-red-500/60" />
         </div>
 
-        {/* Dynamic Cosmic Particle & Star Inflow Canvas (Layer 2 - Absorbed onto 3D Brain) */}
+        {/* Dynamic Cosmic Particle & Star Inflow Canvas */}
         <canvas
           ref={canvasRef}
           className="absolute inset-0 w-full h-full block pointer-events-none z-20"

@@ -57,11 +57,11 @@ export default function ModernProjects({ onOpenDossier }) {
                     ORCHESTRATION ENGINE
                   </h3>
                   <p className="mt-1 font-mono text-xs text-white/50">
-                    Python 3.10+ · Zero External Dependencies · Agentic Graphs · Sagas Rollback
+                    Python 3.12+ · Zero Dependencies · SQLite WAL · Idempotency Keys · IN_DOUBT Halts
                   </p>
 
                   <p className="mt-4 font-sans text-sm sm:text-base leading-relaxed text-slate-300">
-                    A fault-tolerant distributed workflow and agentic graph orchestration engine built entirely in the Python standard library. Features cyclic reflection graphs, distributed Sagas with automated rollback, O(1) constant-memory disk-spool streaming, multi-node CDC replication, work-stealing, and self-healing supervision without Redis, RabbitMQ, or Celery.
+                    A fault-tolerant workflow and agentic graph engine built entirely in Python stdlib—no Redis, Celery, or external brokers. Upgraded with durable <code className="text-white/90">task.inputs</code> recovery, deterministic <code className="text-white/90">sha256</code> idempotency keys, and <code className="text-white/90">TaskState.IN_DOUBT</code> halts to eliminate duplicate side effects on timeouts and worker crashes.
                   </p>
 
                   {/* Telemetry pill row */}
@@ -73,7 +73,7 @@ export default function ModernProjects({ onOpenDossier }) {
                       WAL THROUGHPUT: <strong className="text-emerald-400">44,730 w/s</strong>
                     </div>
                     <div className="rounded border border-white/5 bg-white/[0.02] p-2 text-white/70">
-                      SPEEDUP: <strong className="text-cyan-400">7.86x (8 wrk)</strong>
+                      G8 REPLAY DUPS: <strong className="text-cyan-400">0 / 30 (6 CPs)</strong>
                     </div>
                   </div>
                 </div>
@@ -85,7 +85,7 @@ export default function ModernProjects({ onOpenDossier }) {
                     onClick={() => onOpenDossier?.('orchestration-engine')}
                     className="inline-flex items-center gap-2 rounded-sm border border-red-500 bg-red-600 px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-white shadow-[0_0_15px_rgba(229,72,77,0.3)] transition-all hover:bg-red-500 hover:shadow-[0_0_25px_rgba(229,72,77,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                   >
-                    OPEN 10-CHAPTER TECHNICAL DOSSIER ↗
+                    OPEN ARCHITECTURE &amp; LIVE LAB ↗
                   </button>
                   <a
                     href="https://pypi.org/project/orchestration-engine/"

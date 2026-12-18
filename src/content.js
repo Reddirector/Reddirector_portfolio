@@ -1,44 +1,77 @@
-// Portfolio content: copy, links, and project details.
+// Portfolio content: concise copy, links, and project summaries.
 export const content = {
-  name: 'Aditya Kumar Singh', handle: 'Red director', accent: '#A40000',
-  intro: 'I build task systems and run model experiments. I care about what happens when work fails, whether saved state can be trusted, and what the measurements actually say.',
-  philosophy: 'I start by figuring out how a system behaves, including when it fails. Then I test those paths before I call the work done. I use AI tools, but I still need to understand the code I ship.',
-  links: { github: 'https://github.com/Reddirector', linkedin: 'https://linkedin.com/in/aditya-kumar-singh-6131b82a4', x: 'https://x.com/KumarAditya6430' },
+  name: 'Aditya Kumar Singh',
+  handle: 'Red director',
+  accent: '#A40000',
+  intro:
+    'I build task systems and run model experiments. I care about what happens when work fails, whether saved state can be trusted, and what the measurements actually say.',
+  philosophy:
+    'I start by figuring out how a system behaves, including when it fails. Then I test those paths before I call the work done.',
+  links: {
+    github: 'https://github.com/Reddirector',
+    linkedin: 'https://linkedin.com/in/aditya-kumar-singh-6131b82a4',
+    x: 'https://x.com/KumarAditya6430',
+  },
   projects: [
     {
       id: '01',
       name: 'Orchestration Engine',
-      tag: 'Python 3.10+ · Zero Dependencies · Agentic Graphs · v1.0.0 Production',
+      tag: 'Python 3.12+ · Pure Stdlib · SQLite WAL',
       color: '#A40000',
       ink: 'light',
-      short: 'A fault-tolerant, zero-dependency distributed workflow and agentic graph orchestration engine built entirely in Python standard library.',
-      detail: 'Engineered for AI agents, fintech transactions, and distributed data pipelines. Features cyclic reflection graphs, distributed Sagas with automated rollback, O(1) constant-memory streaming with SQLite disk-spooling, multi-node CDC replication, incremental content-addressable task memoization, distributed work-stealing, multi-tenant fair-share quotas, and self-healing watchdog supervision without Redis, RabbitMQ, or Celery. Backed by 301/301 passing tests (92.35% coverage), 158 frozen public exports, 627 µs/task overhead, and 44,730 writes/s SQLite WAL throughput.',
+      short:
+        'Zero-dependency workflow & agentic graph engine in Python stdlib—upgraded with durable task.inputs recovery, sha256 idempotency keys, and IN_DOUBT Saga halts.',
+      detail: '0/5,400 RegenBench G8 duplicates · 627 µs latency · 44,730 writes/s WAL.',
       link: 'https://github.com/Reddirector/Orchestration_Engine',
       pypi: 'https://pypi.org/project/orchestration-engine/',
       docs: 'https://reddirector.github.io/Orchestration_Engine/',
       release: 'https://github.com/Reddirector/Orchestration_Engine/releases/tag/v1.0.0',
       install: 'pip install orchestration-engine',
     },
-    { id: '02', name: 'SAE Reproduction', tag: 'Research paper reproduction · Interpretability', color: '#A40000', ink: 'light', short: 'An independent sparse autoencoder experiment based on Anthropic’s paper. The project notes report a 0.897562 validation cosine similarity and 0.10% dead features.', detail: 'The project notes list a GELU-1L model and an SAE with 2,048 input dimensions and 4,096 features. They report a validation cosine similarity of 0.897562 and 0.10% dead features. The training configuration and exact evaluation procedure still need documenting.' },
-    { id: '03', name: 'Pentagon', tag: 'FastAPI · LangGraph · Local RAG · BYOK Encryption', color: '#A40000', ink: 'light', short: 'An enterprise-grade, local-first multimodal AI workstation built with BYOK Fernet encryption, LangGraph state machine, local ChromaDB document RAG, and cross-platform native compilation.', detail: 'Pentagon is an enterprise-grade AI workstation engineered for private multimodal intelligence with a strict Bring Your Own Key (BYOK) architecture and local Fernet encryption (AES-128-CBC + HMAC) at rest. It features on-device ChromaDB document retrieval with fail-safe automatic migration to local CPU embeddings (all-MiniLM-L6-v2), hierarchical autonomy governance across 6 risk categories and 4 permission tiers, and multimodal vision/voice pipelines. Packaged simultaneously for Web (Vercel SPA), Mobile (Capacitor Android APK / iOS), Desktop (Electron Windows/Linux), and offline bootable ISO.', link: 'https://pentagon-bice.vercel.app' },
     {
-      id: '04',
-      name: 'ValtSky Multiplatform',
-      tag: 'Distributed Systems · Flutter & Dart · Android Native · MTProto 2.0 · Background Isolate Cryptography · SQLite WAL · Dual-Lane Split Uploader · v2.1.0',
+      id: '02',
+      name: 'SAE Reproduction',
+      tag: 'Mechanistic Interpretability · GELU-1L',
       color: '#A40000',
       ink: 'light',
-      short: 'An unmetered zero-loss cloud vault streaming multi-gigabyte media with O(1) bounded memory (< 28 MB RAM on 1.8 GB payloads), MTProto 2.0 binary protocol, background isolate crypto, and 53/53 passing automated test suites.',
-      detail: 'ValtSky (v2.1.0) is a high-performance zero-loss cloud vault converting Telegram into an unmetered, encrypted object storage tier. Features Background Isolate MTProto Cryptography offloading PointyCastle AES-256-IGE & SHA-256 to separate OS threads, Dynamic GPU Gaussian Blur Bypass for 120 FPS rendering, Decoupled Gallery Monitoring & Continuous Queue Upload Draining, Dual-Lane Split Uploader isolating photos from large video streams, Four-Block zero-lag activity telemetry, 10-second MTProto 2.0 phone authentication with 2048-bit Diffie-Hellman key exchange (zero @BotFather friction), a dual-stack (IPv4/IPv6) WebSocket-to-TCP bridge for web clients, O(1) POSIX 64KB streaming under < 28 MB RAM, monotonic chronological ordering, 500-item SQLite WAL chunk guards, and salted SHA-256 vault barriers. Backed by 53/53 passing test suites and a 100/100 security score.',
+      short:
+        'Independent sparse autoencoder reproduction (2,048 → 4,096 features) based on Anthropic’s monosemanticity methodology.',
+      detail: '0.897562 validation cosine similarity · 0.10% dead features.',
+      link: 'https://github.com/Reddirector/Towards_Monosemanticity_Reproduction',
+    },
+    {
+      id: '03',
+      name: 'ValtSky Multiplatform',
+      tag: 'Flutter & Dart · MTProto 2.0 · O(1) Streaming',
+      color: '#A40000',
+      ink: 'light',
+      short:
+        'Zero-loss encrypted cloud vault streaming multi-gigabyte media under 28 MB RAM with dual-lane photo and video queues.',
+      detail: '< 28 MB RAM on 1.8 GB payloads · 53/53 test suites · 100/100 security.',
       link: 'https://github.com/Reddirector/ValtSky',
       web: 'https://reddirector.github.io/ValtSky/',
       release: 'https://github.com/Reddirector/ValtSky/releases/tag/v2.1',
       install: 'adb install -r releases/valtsky-v2.1-release.apk',
     },
   ],
-  metrics: [{ value: 301, suffix: '/301', label: 'orchestration tests passing (92.35% cov)' }, { value: 627, suffix: ' µs', label: 'coordinator scheduling latency per task' }, { value: 44730, suffix: '/s', label: 'SQLite WAL event write throughput' }, { value: 7.86, suffix: 'x', label: 'concurrency speedup (8 workers, 98.2% eff)' }],
+  metrics: [
+    { value: 301, suffix: '/301', label: 'orchestration tests passing (92.35% cov)' },
+    { value: 627, suffix: ' µs', label: 'coordinator scheduling latency per task' },
+    { value: 44730, suffix: '/s', label: 'SQLite WAL event write throughput' },
+    { value: 7.86, suffix: 'x', label: 'concurrency speedup (8 workers, 98.2% eff)' },
+  ],
   now: [
-    { name: 'ValtSky Multiplatform v2.1.0', text: 'Production v2.1.0 Release: Background Isolate MTProto Cryptography & Dynamic GPU Blur Bypass (120 FPS), Decoupled Gallery Monitoring & Continuous Queue Upload Draining, Dual-Lane Split Uploader (concurrent photo and video queues), Four-Block Zero-Lag Telemetry, O(1) bounded POSIX streaming (< 28 MB RAM on 1.8 GB files), 10-second MTProto 2.0 phone auth, dual-stack IPv4/IPv6 socket bridge, salted SHA-256 vault lock, and 53/53 passing test suites (100/100 security score).' },
-    { name: 'Orchestration Engine v1.0.0', text: 'Published v1.0.0 on PyPI: zero-dependency distributed workflow and agentic graph orchestration system in Python standard library. Features cyclic reflection graphs, distributed Sagas with reverse rollback, multi-node CDC replication, work stealing, multi-tenant fair-share quotas, and self-healing supervision across 301 passing tests and 158 frozen exports.' },
-    { name: 'Pentagon AI Workstation', text: 'Developing an enterprise-grade local-first AI workstation featuring zero-leak BYOK Fernet encryption, LangGraph deterministic state orchestration, ChromaDB vector RAG with CPU failover, and multi-tier autonomy governance across Web, Android APK, Electron, and ISO.' },
+    {
+      name: 'Orchestration Engine v1.0.0+',
+      text: 'Persisted task.inputs across resume_run(), deterministic sha256 idempotency keys (0/30 G8 duplicates), and IN_DOUBT Saga halts.',
+    },
+    {
+      name: 'ValtSky Multiplatform v2.1.0',
+      text: 'Dual-Lane Split Uploader, background isolate MTProto 2.0 crypto, < 28 MB RAM on 1.8 GB streams, and 53/53 passing suites.',
+    },
+    {
+      name: 'SAE Interpretability Notes',
+      text: 'GELU-1L sparse autoencoder run (2,048 → 4,096 features) reporting 0.897562 cosine similarity and 0.10% dead features.',
+    },
   ],
 }
