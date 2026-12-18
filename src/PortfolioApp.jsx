@@ -14,6 +14,7 @@ const ValtSkyReport = lazy(() => import('./components/ValtSky/ValtSkyReport'))
 const AboutDossierPage = lazy(() => import('./components/About/AboutDossierPage'))
 import SaeVisual from './components/SAEResearch/SaeVisual'
 import ValtSkyVisual from './components/ValtSky/ValtSkyVisual'
+import VerifiedProductFinderVisual from './components/Skills/VerifiedProductFinderVisual'
 import './styles/sumie-archive.css'
 import HoldButton from './HoldButton'
 import DraftingCursor from './components/Cursor/DraftingCursor'
@@ -1426,6 +1427,72 @@ function Work() {
               </InkReveal>
             )
           })}
+        </div>
+
+        {/* AI Work & Agent Skills Subsection */}
+        <div id="ai-work" className="mt-20 pt-16 border-t-2 border-black">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-black/15 pb-5">
+            <div>
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#C8102E]">
+                AI Work &amp; Open Agent Skills
+              </p>
+              <h3 className="font-display mt-2 text-[clamp(2rem,4.5vw,3.6rem)] font-black leading-[0.94] tracking-[-0.03em] text-[#0A0A0A]">
+                Verified Product Finder.
+              </h3>
+            </div>
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-black/60">
+              Open SKILL.md Standard · Zero-Dep Python 3
+            </span>
+          </div>
+
+          <div className="mt-10 grid gap-10 md:grid-cols-12 items-center">
+            <div className="min-w-0 md:col-span-5 flex gap-4 sm:gap-5">
+              <div className="hidden sm:flex flex-col items-center gap-2 pt-2 shrink-0" aria-hidden="true">
+                <span className="sumie-hanko h-7 w-7 text-[0.65rem]">AI</span>
+                <span className="h-8 w-[1px] bg-black/20" />
+                <span className="sumie-vertical font-mono text-[0.58rem] uppercase tracking-[0.22em] text-black/55">
+                  Skill
+                </span>
+              </div>
+
+              <div className="min-w-0 flex-1 space-y-4">
+                <p className="font-mono text-[0.68rem] font-semibold text-[#C8102E]">
+                  Multi-Agent Verification · Antigravity · Claude Code · Codex · Copilot
+                </p>
+                <p className="font-serif text-[1.02rem] leading-[1.7] text-black/85">
+                  An open-standard, 6-agent AI skill that verifies physical products from primary marketplace listings,
+                  buyer reviews, seller credibility, and cross-marketplace medians before recommending them—surfacing
+                  “Could not verify” when evidence is missing.
+                </p>
+                <p className="font-sans text-sm leading-relaxed text-black/75">
+                  Backed by a deterministic 100-point Trust Score (<code className="font-mono text-xs">0.7×Trust + 0.3×Fit</code>),
+                  7 Hard Rejects (<code className="font-mono text-xs">HR-1..7</code>), 7-day burst detection, and{' '}
+                  <code className="font-mono text-xs">SequenceMatcher</code> review forensics.
+                </p>
+
+                <div className="border border-black/20 bg-[#FAF8F5] px-3 py-2 font-mono text-[11px] text-[#0A0A0A] overflow-x-auto">
+                  $ npx skills@latest add Reddirector/reddirectorskills
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <a
+                    href="https://github.com/Reddirector/reddirectorskills"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center border-[1.5px] border-black bg-[#0A0A0A] px-4 py-2 font-mono text-xs font-bold text-white hover:bg-[#C8102E] hover:border-[#C8102E] transition-colors"
+                  >
+                    GitHub (reddirectorskills) ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="min-w-0 md:col-span-7">
+              <div className="sumie-ink-frame flex flex-col bg-white">
+                <VerifiedProductFinderVisual />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </Reveal>

@@ -9,6 +9,7 @@ export default function ModernCommandPalette({ isOpen, onClose, onSelectAction }
     { id: 'oe-work', label: 'Jump to Orchestration Engine (01)', group: 'Archive', action: () => document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth' }) },
     { id: 'sae-work', label: 'Jump to SAE Reproduction (02)', group: 'Archive', action: () => document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth' }) },
     { id: 'valtsky-work', label: 'Jump to ValtSky Multiplatform (03)', group: 'Archive', action: () => document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth' }) },
+    { id: 'ai-work', label: 'Jump to AI Work · Verified Product Finder', group: 'Archive', action: () => document.querySelector('#ai-work')?.scrollIntoView({ behavior: 'smooth' }) },
     { id: 'oe-report', label: 'Open Orchestration Engine Case Study', group: 'Case Studies', action: () => onSelectAction?.('dossier', 'orchestration-engine') },
     { id: 'sae-report', label: 'Open SAE Reproduction Case Study', group: 'Case Studies', action: () => onSelectAction?.('dossier', 'sae-reproduction') },
     { id: 'valtsky-report', label: 'Open ValtSky Architecture Case Study', group: 'Case Studies', action: () => onSelectAction?.('dossier', 'valtsky-lossless-cloud-vault') },
