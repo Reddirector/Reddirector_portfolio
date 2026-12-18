@@ -1,8 +1,8 @@
 @import "tailwindcss";
 @theme { --font-display: "Barlow Condensed", Impact, sans-serif; --font-mono: "DM Mono", monospace; --font-sans: Inter, Arial, sans-serif; --font-serif: "Newsreader", Georgia, "Times New Roman", serif; --color-accent: #A40000; }
 * { box-sizing: border-box; }
-html { background: #000; }
-body { margin: 0; overflow-x: hidden; background: #000; color: #fff; font-family: var(--font-sans); }
+html { background: #000; max-width: 100%; overflow-x: clip; }
+body { margin: 0; max-width: 100%; overflow-x: clip; background: #000; color: #fff; font-family: var(--font-sans); }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 /* Two-tone red (bright = interactive, deep = brand) over a warm-black surface ramp. */
@@ -204,51 +204,14 @@ footer .footer-link:hover, footer .footer-link:focus-visible { border-color:#A40
 .method-autoplay-toggle:hover:not(:disabled) { border-color:var(--color-interactive); color:var(--color-interactive); }
 .method-autoplay-toggle:disabled { cursor:wait; opacity:.48; }
 @media (max-width:640px) {
-  #top { min-height:100svh; }
-  #top .hero-ring { width:116vw; height:116vw; }
-  #top .hero-ring-mid { width:134vw; height:134vw; }
-  #top .hero-ring-outer { width:150vw; height:150vw; }
-  #top .hero-orb { width:74vw; height:74vw; max-width:none; max-height:none; }
-  #top .hero-content { width:100%; margin-top:0; padding:5.5rem 0 6.5rem; }
-  #top .hero-name { margin-top:.9rem; font-size:clamp(3.65rem,16vw,5.4rem) !important; line-height:.8 !important; }
-  #top .hero-role { width:fit-content; max-width:88vw; margin:0 auto; font-size:.66rem; line-height:1.6 !important; letter-spacing:.055em !important; }
-  #top .hero-intro { width:90vw; max-width:38rem; margin-top:1rem; font-size:.94rem; line-height:1.65rem; }
-  .site-header { padding-top:1.1rem; padding-bottom:1.1rem; }
-  .site-header > a { font-size:1.2rem; }
-  .site-nav { gap:.62rem; font-size:.62rem; }
-  .brand-letter { font-size:var(--brand-size-mobile); }
+  .font-mono { letter-spacing:.045em !important; }
   .contact-trace { width:2.75rem; }
-  #work h2,
-  #method h2,
-  #now h2,
-  #contact h2,
-  #project-title { font-size:clamp(2.35rem,11.5vw,4.2rem) !important; line-height:.88 !important; max-width:100%; overflow-wrap:break-word; word-break:break-word; }
-}
-@media (max-width:480px) {
-  .site-header { padding: 0.75rem 1rem !important; }
-  .brand-letter { font-size: calc(var(--brand-size-mobile) * 0.76) !important; }
-  .site-nav { gap: 0.42rem !important; font-size: 0.56rem !important; }
-}
-@media (max-width:360px) {
-  .site-header { padding: 0.65rem 0.75rem !important; }
-  .brand-letter { font-size: calc(var(--brand-size-mobile) * 0.66) !important; }
-  .site-nav { gap: 0.32rem !important; font-size: 0.51rem !important; }
 }
 @media (max-width:767px) {
   .project-feature { height:53rem; grid-template-columns:minmax(0,1fr); grid-template-rows:28rem 25rem; }
   .project-stage-copy h3 { font-size:clamp(2.2rem,9.5vw,3.6rem) !important; }
   .project-visual { padding:1.25rem; }
   .project-visual-scene { min-height:14rem; }
-}
-@media (max-width:380px) {
-  #top .hero-name { font-size:clamp(2.75rem, 14vw, 3.45rem) !important; }
-  #top .hero-intro { width:90vw; font-size:.88rem; }
-  #work h2,
-  #method h2,
-  #now h2,
-  #contact h2,
-  #project-title { font-size:clamp(1.85rem, 9.5vw, 2.5rem) !important; }
-  #method .metric { min-height:13rem; padding:1rem; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; } }
 

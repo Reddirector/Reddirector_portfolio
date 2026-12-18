@@ -536,16 +536,16 @@ function Hero({ shown }) {
       id="top"
       onMouseMove={handleHeroMove}
       onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-      className="sumie-washi-bg relative isolate flex min-h-[min(100svh,880px)] flex-col justify-between overflow-hidden text-[#0A0A0A] pt-20"
+      className="sumie-washi-bg relative isolate flex min-h-[min(100svh,880px)] flex-col justify-between overflow-x-clip text-[#0A0A0A] pt-16 sm:pt-20"
     >
-      <div className="mx-auto my-auto grid w-full max-w-7xl items-center gap-8 px-4 py-8 md:grid-cols-12 sm:px-10 lg:px-16">
+      <div className="mx-auto my-auto grid w-full max-w-7xl items-center gap-6 sm:gap-8 px-4 py-6 sm:py-8 md:grid-cols-12 sm:px-10 lg:px-16">
         {/* Left Column: Editorial Typography + Vertical Sanskrit Shlok Spine (cols 1-6) */}
-        <div className="relative z-10 min-w-0 md:col-span-6 flex gap-3.5 sm:gap-7">
+        <div className="relative z-10 min-w-0 max-w-full md:col-span-6 flex gap-3 sm:gap-7">
           {/* Vertical Sanskrit Shlok Spine (visible on all screen sizes) */}
           <div className="flex flex-col items-center gap-2 sm:gap-3 pt-1 sm:pt-2 shrink-0" aria-hidden="true">
             <span className="sumie-hanko h-6 w-6 sm:h-7 sm:w-7 text-[0.65rem] sm:text-[0.75rem]">ॐ</span>
-            <span className="h-6 sm:h-8 w-[1px] bg-black/25" />
-            <span className="sumie-vertical font-sans text-[0.62rem] sm:text-[0.72rem] tracking-[0.1em] sm:tracking-[0.12em] text-black/70">
+            <span className="h-5 sm:h-8 w-[1px] bg-black/25" />
+            <span className="sumie-vertical font-sans text-[0.62rem] sm:text-[0.72rem] tracking-[0.08em] sm:tracking-[0.12em] text-black/70">
               कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।
             </span>
           </div>
@@ -561,7 +561,7 @@ function Hero({ shown }) {
               <span className="block text-[#C8102E]">Director.</span>
             </h1>
 
-            <p className="hero-intro hero-stagger font-serif mt-6 max-w-[54ch] text-[1.1rem] leading-[1.65] text-black/75">
+            <p className="hero-intro hero-stagger font-serif mt-5 sm:mt-6 w-full max-w-[54ch] text-base sm:text-[1.1rem] leading-[1.65] text-black/75 break-words">
               {content.intro}
             </p>
 
@@ -585,7 +585,7 @@ function Hero({ shown }) {
         </div>
 
         {/* Right Column: Calm Zen Sanctuary Sumi-e Artwork with gentle pointer parallax (cols 7-12) */}
-        <div className="relative flex items-center justify-center md:col-span-6">
+        <div className="relative flex items-center justify-center md:col-span-6 min-w-0">
           <img
             src={zenHeroSrc}
             alt="Minimalist Japanese sumi-e Zen pavilion, river stones, and crimson sun"
@@ -593,7 +593,7 @@ function Hero({ shown }) {
               transform: `translate3d(${tilt.x}px, ${tilt.y}px, 0)`,
               transition: 'transform 250ms cubic-bezier(0.2, 0, 0, 1)',
             }}
-            className="hero-samurai-img w-full max-w-[540px] aspect-square object-contain mix-blend-multiply select-none"
+            className="hero-samurai-img w-full max-w-[280px] sm:max-w-[540px] aspect-square object-contain mix-blend-multiply select-none"
             loading="eager"
             decoding="async"
           />
@@ -1285,7 +1285,7 @@ function Work() {
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
         {/* Living Archive Portal Header (inspired by Image 3 & Image 1) */}
         <div className="grid gap-10 md:grid-cols-12 items-center border-b-2 border-black pb-14">
-          <div className="md:col-span-7 flex gap-5 sm:gap-7">
+          <div className="min-w-0 md:col-span-7 flex gap-5 sm:gap-7">
             <span className="sumie-vertical hidden sm:block font-mono text-[0.65rem] uppercase tracking-[0.26em] text-black/45 pt-2 shrink-0">
               ARCHIVE // 01 — 03
             </span>
