@@ -18,6 +18,8 @@ import VerifiedProductFinderVisual from './components/Skills/VerifiedProductFind
 import './styles/sumie-archive.css'
 import HoldButton from './HoldButton'
 import DraftingCursor from './components/Cursor/DraftingCursor'
+import PortfolioGame from './components/Game/PortfolioGame'
+import { FreeBufGravityGem, HangingTelegramGem, HiddenGemButton } from './components/Game/HiddenGem'
 import InkReveal from './components/Motion/InkReveal'
 import ModernCommandPalette from './components/CommandPalette/ModernCommandPalette'
 import CipherReveal from './CipherReveal'
@@ -31,23 +33,23 @@ const logoLetters = [
   ['E', 18, 16], ['C', 21, 18], ['T', 24, 20], ['O', 27, 22], ['R', 30, 24],
 ]
 const featuredProjects = content.projects
-  .filter((project) => ['Orchestration Engine', 'SAE Reproduction', 'ValtSky Multiplatform'].includes(project.name))
+  .filter((project) => ['Orchestration Engine', 'SAE Reproduction', 'ValtSky'].includes(project.name))
   .map((project, index) => ({ ...project, id: String(index + 1).padStart(2, '0') }))
 
 const SLUG_TO_PROJECT_NAME = {
   'orchestration-engine': 'Orchestration Engine',
   'sae-reproduction': 'SAE Reproduction',
-  'valtsky-lossless-cloud-vault': 'ValtSky Multiplatform',
-  'valtsky': 'ValtSky Multiplatform',
+  'valtsky-lossless-cloud-vault': 'ValtSky',
+  'valtsky': 'ValtSky',
   '01': 'Orchestration Engine',
   '02': 'SAE Reproduction',
-  '03': 'ValtSky Multiplatform',
+  '03': 'ValtSky',
 }
 
 const PROJECT_NAME_TO_SLUG = {
   'Orchestration Engine': 'orchestration-engine',
   'SAE Reproduction': 'sae-reproduction',
-  'ValtSky Multiplatform': 'valtsky-lossless-cloud-vault',
+  'ValtSky': 'valtsky-lossless-cloud-vault',
 }
 
 export function getAppBasePath() {
@@ -168,10 +170,14 @@ function SectionGeometry({ tone = 'dark', variant = 'work' }) {
     const section = field.current?.parentElement
     const context = gsap.context(() => {
       const scrollRange = { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1 }
-      gsap.fromTo('.geometry-orbit:not(.geometry-orbit--left)', { yPercent: -14, rotate: -12 }, { yPercent: 14, rotate: 12, ease: 'none', scrollTrigger: scrollRange })
-      gsap.fromTo('.geometry-orbit--left', { yPercent: -14, rotate: 12 }, { yPercent: 14, rotate: -12, ease: 'none', scrollTrigger: scrollRange })
-      gsap.fromTo('.geometry-diamond:not(.geometry-diamond--left)', { y: 24, rotate: -18 }, { y: -24, rotate: 54, ease: 'none', scrollTrigger: scrollRange })
-      gsap.fromTo('.geometry-diamond--left', { y: 24, rotate: 18 }, { y: -24, rotate: -54, ease: 'none', scrollTrigger: scrollRange })
+      const orbits = field.current?.querySelectorAll('.geometry-orbit:not(.geometry-orbit--left)')
+      const leftOrbits = field.current?.querySelectorAll('.geometry-orbit--left')
+      const diamonds = field.current?.querySelectorAll('.geometry-diamond:not(.geometry-diamond--left)')
+      const leftDiamonds = field.current?.querySelectorAll('.geometry-diamond--left')
+      if (orbits?.length) gsap.fromTo(orbits, { yPercent: -14, rotate: -12 }, { yPercent: 14, rotate: 12, ease: 'none', scrollTrigger: scrollRange })
+      if (leftOrbits?.length) gsap.fromTo(leftOrbits, { yPercent: -14, rotate: 12 }, { yPercent: 14, rotate: -12, ease: 'none', scrollTrigger: scrollRange })
+      if (diamonds?.length) gsap.fromTo(diamonds, { y: 24, rotate: -18 }, { y: -24, rotate: 54, ease: 'none', scrollTrigger: scrollRange })
+      if (leftDiamonds?.length) gsap.fromTo(leftDiamonds, { y: 24, rotate: 18 }, { y: -24, rotate: -54, ease: 'none', scrollTrigger: scrollRange })
     }, field)
     return () => context.revert()
   }, [])
@@ -567,13 +573,20 @@ function Hero({ shown }) {
             </p>
 
             <div className="hero-stagger mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="#work"
-                className="group inline-flex items-center gap-3 bg-[#0A0A0A] px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-all duration-150 ease-out active:scale-[0.96] hover:bg-[#C8102E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]"
-              >
-                <span>Unroll the Archive</span>
-                <span aria-hidden="true" className="transition-transform duration-150 group-hover:translate-y-0.5">↓</span>
-              </a>
+              <div className="relative inline-flex">
+                <HiddenGemButton
+                  gemId="linux"
+                  imgClassName="h-6 w-6"
+                  className="absolute -top-5 right-3 z-20"
+                />
+                <a
+                  href="#work"
+                  className="group inline-flex items-center gap-3 bg-[#0A0A0A] px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-all duration-150 ease-out active:scale-[0.96] hover:bg-[#C8102E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]"
+                >
+                  <span>Unroll the Archive</span>
+                  <span aria-hidden="true" className="transition-transform duration-150 group-hover:translate-y-0.5">↓</span>
+                </a>
+              </div>
               <a
                 href="#method"
                 className="group inline-flex items-center gap-2 border border-black/25 bg-white/85 px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-black transition-all duration-150 ease-out active:scale-[0.96] hover:border-[#C8102E] hover:text-[#C8102E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
@@ -657,9 +670,37 @@ function useCaseFileReadout(reportRef, anchors) {
   }, [])
 }
 
+function useOverlaySmoothScroll(wrapperRef, contentRef, active) {
+  useEffect(() => {
+    if (!active || reduceMotion() || touchDevice()) return undefined
+    const wrapper = wrapperRef.current
+    const content = contentRef.current
+    if (!wrapper || !content) return undefined
+    const lenis = new Lenis({
+      wrapper,
+      content,
+      lerp: 0.08,
+      smoothWheel: true,
+      wheelMultiplier: 0.86,
+    })
+    let frame = 0
+    const animate = (time) => {
+      lenis.raf(time)
+      frame = requestAnimationFrame(animate)
+    }
+    frame = requestAnimationFrame(animate)
+    return () => {
+      cancelAnimationFrame(frame)
+      lenis.destroy()
+    }
+  }, [active, wrapperRef, contentRef])
+}
+
 function ProjectModal({ project, close, onNavigateProject }) {
   const overlay = useRef(null)
+  const overlayContent = useRef(null)
   const [scrollPct, setScrollPct] = useState(0)
+  useOverlaySmoothScroll(overlay, overlayContent, Boolean(project))
 
   useEffect(() => {
     if (!project) return undefined
@@ -699,7 +740,7 @@ function ProjectModal({ project, close, onNavigateProject }) {
 
   const isOrchestration = project.name === 'Orchestration Engine'
   const isResearch = project.name === 'SAE Reproduction'
-  const isValtSky = project.name === 'ValtSky Multiplatform'
+  const isValtSky = project.name === 'ValtSky' || project.name === 'ValtSky Multiplatform'
 
   const tabs = [
     { slug: 'orchestration-engine', label: '01 Orchestration', active: isOrchestration },
@@ -716,6 +757,7 @@ function ProjectModal({ project, close, onNavigateProject }) {
       aria-modal="true"
       aria-label={`${project.name} case study`}
     >
+      <div ref={overlayContent}>
       <header className="sticky top-0 z-20 border-b border-black/15 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-10">
           <div className="flex items-center gap-3 min-w-0">
@@ -762,6 +804,7 @@ function ProjectModal({ project, close, onNavigateProject }) {
           {isValtSky && <ValtSkyReport onBackToHome={close} onNavigateProject={onNavigateProject} />}
         </Suspense>
       </div>
+      </div>
     </div>
   )
 
@@ -796,10 +839,10 @@ function ProjectVisual({ project, index, nextProject, advance, onOpenDetails }) 
   const proof = {
     'Orchestration Engine': '301 / 301 tests · 92.35% cov',
     'SAE Reproduction': '0.897562 validation similarity',
-    'ValtSky Multiplatform': '53 / 53 Automated Tests · < 28MB RAM',
+    'ValtSky': '53 / 53 Automated Tests · < 28MB RAM',
   }[project.name]
   useLayoutEffect(() => {
-    if (reduceMotion() || project.name === 'Orchestration Engine' || project.name === 'ValtSky Multiplatform') return undefined
+    if (reduceMotion() || project.name === 'Orchestration Engine' || project.name === 'ValtSky') return undefined
     const section = visual.current?.closest('#work')
     const context = gsap.context(() => {
       gsap.fromTo(scene.current, { y: 18, rotate: -.7, scale: .985 }, { y: -18, rotate: .7, scale: 1.015, ease: 'none', scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1 } })
@@ -1003,7 +1046,7 @@ function ProjectVisual({ project, index, nextProject, advance, onOpenDetails }) 
       <span>Project representation</span><span>{project.id} / {String(featuredProjects.length).padStart(2, '0')}</span>
     </div>
     <div ref={scene} className="project-visual-scene">
-      <div className={`project-visual-art project-visual-art--${index + 1} ${project.name === 'Orchestration Engine' ? 'oe-project-art' : ''} ${project.name === 'Pentagon' || project.name === 'ValtSky Multiplatform' ? '!min-h-0 !p-0 !justify-stretch h-full flex flex-col' : ''}`} key={project.id} aria-hidden="true">
+      <div className={`project-visual-art project-visual-art--${index + 1} ${project.name === 'Orchestration Engine' ? 'oe-project-art' : ''} ${project.name === 'Pentagon' || project.name === 'ValtSky' ? '!min-h-0 !p-0 !justify-stretch h-full flex flex-col' : ''}`} key={project.id} aria-hidden="true">
       {project.name === 'Orchestration Engine' && <>
         <OeVisualHalo />
         <div className="flex items-center justify-between relative z-10 font-mono text-[.6rem] uppercase tracking-[.12em] text-white/55">
@@ -1037,7 +1080,7 @@ function ProjectVisual({ project, index, nextProject, advance, onOpenDetails }) 
         <div className="mt-7 grid grid-cols-2 gap-4 border-t border-white/15 pt-4 font-mono uppercase"><span><small>Features</small><strong>2,048 → 4,096</strong></span><span><small>Validation</small><strong>0.897562</strong></span></div>
       </>}
       {project.name === 'Pentagon' && <PentagonVisual />}
-      {project.name === 'ValtSky Multiplatform' && <ValtSkyVisual />}
+      {project.name === 'ValtSky' && <ValtSkyVisual />}
       </div>
     </div>
     <div className="mt-6 flex items-end justify-between gap-3 border-t border-white/15 pt-4 text-left">
@@ -1272,7 +1315,7 @@ function Work() {
         return <OrchestrationVisual />
       case 'SAE Reproduction':
         return <SaeVisual />
-      case 'ValtSky Multiplatform':
+      case 'ValtSky':
         return <ValtSkyVisual />
       default:
         return null
@@ -1364,9 +1407,15 @@ function Work() {
                       <span className="sm:hidden font-mono text-xs font-bold text-[#C8102E]">
                         SYSTEM {project.id} / 03
                       </span>
-                      <h3 className="font-display text-3xl sm:text-4xl font-black tracking-tight text-black">
-                        {project.name}
-                      </h3>
+                      <div className="flex items-center gap-3">
+                        <h3 className="font-display text-3xl sm:text-4xl font-black tracking-tight text-black">
+                          {project.name}
+                        </h3>
+                        {project.name === 'SAE Reproduction' && (
+                          <HiddenGemButton gemId="winrar" imgClassName="h-7 w-7" className="shrink-0" />
+                        )}
+                        {project.name === 'ValtSky' && <HangingTelegramGem />}
+                      </div>
                       <p className="mt-2 font-mono text-[0.68rem] leading-relaxed text-[#C8102E] font-semibold">
                         {project.tag}
                       </p>
@@ -1419,8 +1468,11 @@ function Work() {
 
                 {/* Live Framed Washi Visual (7 cols) */}
                 <div className={`min-w-0 md:col-span-7 ${isEven ? 'md:order-1' : ''}`}>
-                  <div className="sumie-ink-frame min-h-[370px] flex flex-col bg-white">
+                  <div className="relative sumie-ink-frame min-h-[370px] flex flex-col bg-white">
                     {renderProjectVisual(project.name)}
+                    {project.name === 'Orchestration Engine' && (
+                      <FreeBufGravityGem className="absolute bottom-12 right-4" />
+                    )}
                   </div>
                 </div>
               </article>
@@ -1477,7 +1529,7 @@ const methodPhases = [
     ],
   },
   {
-    project: 'ValtSky Multiplatform',
+    project: 'ValtSky',
     topic: 'Distributed Storage / O(1) Streaming',
     title: 'How do you stream gigabytes under 28 MB RAM?',
     paragraph: 'Zero-loss personal cloud vault with Dual-Lane Split Uploader, MTProto 2.0 crypto isolates, and SQLite WAL consistency.',
@@ -1501,8 +1553,10 @@ function Method() {
 
   useLayoutEffect(() => {
     if (reduceMotion()) return undefined
+    const metrics = section.current?.querySelectorAll('.metric')
+    if (!metrics?.length) return undefined
     const context = gsap.context(() => {
-      gsap.from('.metric', { opacity: 0, y: 44, stagger: .12, scrollTrigger: { trigger: section.current, start: 'top 72%', once: true } })
+      gsap.from(metrics, { opacity: 0, y: 44, stagger: .12, scrollTrigger: { trigger: section.current, start: 'top 72%', once: true } })
     }, section)
     return () => context.revert()
   }, [])
@@ -1843,6 +1897,7 @@ export default function PortfolioApp() {
   useSmoothScroll()
   const contentRef = useRef(null)
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const [gameStatus, setGameStatus] = useState('idle')
   const [showTopBtn, setShowTopBtn] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(() => parseCurrentRoute().page === 'about')
 
@@ -1913,8 +1968,56 @@ export default function PortfolioApp() {
     }
   }
 
+  useEffect(() => {
+    const onHintNav = (e) => {
+      const gem = e.detail?.gem
+      if (!gem) return
+      if (gem.route) {
+        setAboutOpen(false)
+        window.history.pushState(null, '', `${getAppBasePath()}projects/${gem.route}`)
+        window.dispatchEvent(new PopStateEvent('popstate'))
+        return
+      }
+      if (gem.selector) {
+        setAboutOpen(false)
+        if (window.location.pathname !== getAppBasePath()) {
+          window.history.pushState(null, '', getAppBasePath())
+          window.dispatchEvent(new PopStateEvent('popstate'))
+        }
+        window.setTimeout(() => {
+          document.querySelector(gem.selector)?.scrollIntoView({
+            behavior: reduceMotion() ? 'auto' : 'smooth',
+            block: 'center',
+          })
+        }, 120)
+      }
+    }
+    window.addEventListener('reddirector:hint-navigate', onHintNav)
+    return () => window.removeEventListener('reddirector:hint-navigate', onHintNav)
+  }, [openAboutPage])
+
   return <div style={{ '--color-accent': content.accent }} className="portfolio-root relative bg-white scroll-pt-24">
     <DraftingCursor />
+    <PortfolioGame
+      status={gameStatus}
+      setStatus={setGameStatus}
+      paused={paletteOpen || aboutOpen}
+    />
+    <div className="pointer-events-none fixed inset-x-0 top-[72px] sm:top-[76px] z-[55]">
+      <div className="mx-auto flex max-w-7xl justify-end px-5 sm:px-10 lg:px-16">
+        <button
+          type="button"
+          onClick={() => setGameStatus('rules')}
+          aria-label="Play portfolio mini-game"
+          className="pointer-events-auto inline-flex h-[26px] w-[88px] sm:h-[30px] sm:w-[110px] items-center justify-center gap-1.5 border-[1.5px] border-[#0A0A0A] bg-[#C8102E] font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-[3px_3px_0_#0A0A0A] transition-transform duration-150 hover:-translate-y-0.5 active:scale-95"
+        >
+          <svg width="9" height="9" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+            <polygon points="2,1 11,6 2,11" />
+          </svg>
+          <span>{gameStatus === 'active' ? 'Playing' : 'Play'}</span>
+        </button>
+      </div>
+    </div>
     <ModernCommandPalette
       isOpen={paletteOpen}
       onClose={() => setPaletteOpen(false)}

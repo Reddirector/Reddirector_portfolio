@@ -2110,3 +2110,8 @@ button.oe-api-item:hover,button.oe-api-item:focus-visible { transform:translateY
     opacity: 0.6;
   }
 }
+
+@keyframes swing {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}

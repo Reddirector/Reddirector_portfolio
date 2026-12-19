@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { HiddenGemButton } from '../Game/HiddenGem'
 
 const OE_REPO = 'https://github.com/Reddirector/Orchestration_Engine'
 const OE_PYPI = 'https://pypi.org/project/orchestration-engine/'
@@ -216,7 +217,7 @@ export default function OrchestrationEngineReport({ onBackToHome, onNavigateProj
   return (
     <div className="mx-auto max-w-5xl px-6 py-12 sm:px-10 sm:py-16 space-y-14 text-[#0A0A0A]">
       {/* Hero */}
-      <header className="border-b-2 border-black pb-10">
+      <header className="relative border-b-2 border-black pb-10">
         <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-[#C8102E] font-bold">
           <span className="sumie-hanko h-7 w-7 text-[0.65rem]">01</span>
           <span>Case Study · Pure Python Stdlib · SQLite WAL</span>
@@ -265,6 +266,7 @@ export default function OrchestrationEngineReport({ onBackToHome, onNavigateProj
             Docs ↗
           </a>
         </div>
+        <HiddenGemButton gemId="vlc" imgClassName="h-7 w-7" className="absolute bottom-2 right-0" />
       </header>
 
       {/* Metrics */}

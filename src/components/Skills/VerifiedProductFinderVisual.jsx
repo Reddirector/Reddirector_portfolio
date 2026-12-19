@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { HiddenGemButton } from '../Game/HiddenGem';
 
 const NPX_COMMAND = 'npx skills@latest add Reddirector/reddirectorskills';
 const GITHUB_URL = 'https://github.com/Reddirector/reddirectorskills';
@@ -30,11 +31,18 @@ export default function VerifiedProductFinderVisual() {
         <span className="absolute bottom-2.5 left-2.5 h-2 w-2 border-b-[1.5px] border-l-[1.5px] border-[#C8102E]" aria-hidden="true" />
         <span className="absolute bottom-2.5 right-2.5 h-2 w-2 border-b-[1.5px] border-r-[1.5px] border-[#C8102E]" aria-hidden="true" />
 
-        <img
-          src={`${import.meta.env.BASE_URL}ai-binocular-sticker.jpg`}
-          alt="Minimalist sumi-e AI figure inspecting products with crimson binoculars"
-          className="h-36 w-36 sm:h-40 sm:w-40 object-contain mix-blend-multiply select-none"
-        />
+        <div className="relative inline-flex items-center justify-center">
+          <img
+            src={`${import.meta.env.BASE_URL}ai-binocular-sticker.jpg`}
+            alt="Minimalist sumi-e AI figure inspecting products with crimson binoculars"
+            className="h-36 w-36 sm:h-40 sm:w-40 object-contain mix-blend-multiply select-none"
+          />
+          <HiddenGemButton
+            gemId="github"
+            imgClassName="h-4 w-4 sm:h-[18px] sm:w-[18px]"
+            className="absolute left-[32%] bottom-[15%] z-20 rounded-full bg-white/90 p-0.5 shadow-[0_0_0_1px_rgba(10,10,10,0.18)]"
+          />
+        </div>
       </div>
 
       {/* Title & Plain-English Summary */}

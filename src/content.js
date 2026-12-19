@@ -41,7 +41,7 @@ export const content = {
     },
     {
       id: '03',
-      name: 'ValtSky Multiplatform',
+      name: 'ValtSky',
       tag: 'Flutter & Dart · MTProto 2.0 · O(1) Streaming',
       color: '#A40000',
       ink: 'light',
@@ -66,7 +66,7 @@ export const content = {
       text: 'Persisted task.inputs across resume_run(), deterministic sha256 idempotency keys (0/30 G8 duplicates), and IN_DOUBT Saga halts.',
     },
     {
-      name: 'ValtSky Multiplatform v2.1.0',
+      name: 'ValtSky v2.1.0',
       text: 'Dual-Lane Split Uploader, background isolate MTProto 2.0 crypto, < 28 MB RAM on 1.8 GB streams, and 53/53 passing suites.',
     },
     {

@@ -1,5 +1,6 @@
 import React from 'react';
 import ValtSkyTelemetryLoom from './ValtSkyTelemetryLoom';
+import { HiddenGemButton } from '../Game/HiddenGem';
 
 const VALTSKY_REPO = 'https://github.com/Reddirector/ValtSky';
 const VALTSKY_RELEASE = 'https://github.com/Reddirector/ValtSky/releases/tag/v2.2';
@@ -48,7 +49,7 @@ export default function ValtSkyReport({ onBackToHome, onNavigateProject }) {
           <span>Case Study · Flutter &amp; Dart · MTProto 2.0 · v2.2.0-production</span>
         </div>
         <h1 className="mt-4 font-display text-[clamp(2.4rem,5.5vw,4.6rem)] font-black uppercase leading-[0.88] tracking-[-0.04em] text-[#0A0A0A]">
-          ValtSky Multiplatform
+          ValtSky
         </h1>
         <p className="mt-5 max-w-3xl font-serif text-lg leading-[1.7] text-black/75">
           An unmetered, 100% bit-for-bit lossless personal cloud vault that turns private Telegram channels into encrypted backups across Android, iOS, Windows, macOS, Linux &amp; Web—streaming 2.2 GB payloads under 32 MB RAM via a 4-socket MTProto 2.0 worker pool.
@@ -109,9 +110,12 @@ export default function ValtSkyReport({ onBackToHome, onNavigateProject }) {
           <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#C8102E]">
             02 // Deep Dive · End-to-End Media Pipeline
           </p>
-          <h2 className="mt-1 font-display text-2xl sm:text-3xl font-black text-[#0A0A0A]">
-            How Images &amp; Videos Actually Move Through ValtSky
-          </h2>
+          <div className="mt-1 flex flex-wrap items-center gap-3">
+            <h2 className="font-display text-2xl sm:text-3xl font-black text-[#0A0A0A]">
+              How Images &amp; Videos Actually Move Through ValtSky
+            </h2>
+            <HiddenGemButton gemId="scihub" imgClassName="h-8 w-8" className="shrink-0" />
+          </div>
         </div>
 
         {/* 4-Stage Pipeline Cards */}

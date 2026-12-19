@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import GlassCoinsPipeline from './GlassCoinsPipeline';
+import { HiddenGemButton } from '../Game/HiddenGem';
 
 const REGIMES = [
   {
@@ -82,7 +83,7 @@ export default function SAEReport({ onBackToHome, onNavigateProject }) {
     <div className="sumie-washi-bg min-h-screen text-[#0A0A0A] pb-24 selection:bg-[#C8102E] selection:text-white">
       {/* Header */}
       <header className="border-b border-black/15 bg-white/90 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-6 md:px-10 py-10">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 pt-14 md:pt-16 pb-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <span className="text-[11px] font-mono uppercase tracking-[0.26em] text-[#C8102E]">
               02 · Mechanistic Interpretability · Reproduction Study
@@ -98,7 +99,15 @@ export default function SAEReport({ onBackToHome, onNavigateProject }) {
           </div>
 
           <h1 className="mt-4 text-4xl md:text-6xl font-serif font-bold tracking-tight leading-[1.03]">
-            Towards Monosemanticity Reproduction
+            Towards Monosemanticity{' '}
+            <span className="relative inline-block">
+              Reproduction
+              <HiddenGemButton
+                gemId="core"
+                imgClassName="h-8 w-8 md:h-9 md:w-9"
+                className="absolute left-full top-1/2 -translate-y-1/2 ml-3 h-9 w-9"
+              />
+            </span>
           </h1>
           <p className="mt-4 text-base md:text-lg text-black/70 max-w-3xl leading-relaxed">
             Reproducing Anthropic’s Sparse Autoencoder dictionary learning pipeline on{' '}
@@ -265,7 +274,12 @@ export default function SAEReport({ onBackToHome, onNavigateProject }) {
                   {selectedFeature.neuron} · r = {selectedFeature.corr}
                 </span>
               </div>
-              <p className="mt-3 text-sm text-black/75 leading-relaxed">{selectedFeature.role}</p>
+              <p className="mt-3 text-sm text-black/75 leading-relaxed">
+                {selectedFeature.role}
+                {selectedFeature.id === '3513' && (
+                  <HiddenGemButton gemId="freebuf" imgClassName="h-5 w-5" className="ml-2 inline-flex align-middle" />
+                )}
+              </p>
             </div>
           </div>
 
