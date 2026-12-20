@@ -18,9 +18,12 @@ export default function VerifiedProductFinderVisual() {
   return (
     <article className="mx-auto w-full max-w-[460px] sm:min-h-[505px] flex flex-col justify-between border-[1.5px] border-black bg-white p-5 sm:p-6 text-[#0A0A0A] shadow-[6px_6px_0_0_#C8102E]">
       {/* Top Strip */}
-      <div className="flex items-center border-b border-black/15 pb-3">
+      <div className="flex items-center justify-between gap-2 border-b border-black/15 pb-3">
         <span className="bg-[#C8102E] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white">
           AI Agent Skill
+        </span>
+        <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.12em] text-black/60">
+          3 / Run · Judge-Gated
         </span>
       </div>
 
@@ -61,8 +64,24 @@ export default function VerifiedProductFinderVisual() {
           </a>
         </div>
         <p className="mt-2 font-serif text-[0.94rem] leading-[1.55] text-black/85">
-          Checks real listings, buyer reviews, seller history, and store prices before recommending anything—and says &ldquo;Could not verify&rdquo; if proof is missing.
+          Verifies up to 3 unseen products per run from real listings or pasted links—tracking latest buyers, purchase volume, top helpful-voted reviews, buying &amp; price graphs, and cheaper alternatives—or says &ldquo;Could not verify&rdquo;.
         </p>
+
+        {/* How It Works — Compact Architecture Strip */}
+        <div className="mt-3 grid grid-cols-3 gap-1.5 border border-black/15 bg-[#FAF8F5] p-2 font-mono text-[9px] leading-[1.35] text-[#0A0A0A]">
+          <div className="border-r border-black/10 pr-1.5">
+            <span className="block font-bold uppercase tracking-wider text-[#C8102E]">1. Verify</span>
+            Review, Seller &amp; Price agents in parallel
+          </div>
+          <div className="border-r border-black/10 px-1.5">
+            <span className="block font-bold uppercase tracking-wider text-[#C8102E]">2. Score</span>
+            Python 3 Trust 0–100 + Mermaid/ASCII graphs
+          </div>
+          <div className="pl-1.5">
+            <span className="block font-bold uppercase tracking-wider text-[#C8102E]">3. Judge</span>
+            1-pass evidence audit; no-repeat memory
+          </div>
+        </div>
       </div>
 
       {/* Bottom Full-Width Install Row */}
