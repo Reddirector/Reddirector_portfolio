@@ -42,7 +42,7 @@
   <!-- Description -->
   <foreignObject x="28" y="126" width="384" height="96">
     <div xmlns="http://www.w3.org/1999/xhtml" style="color: rgba(255,255,255,0.72); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; line-height: 1.55; margin: 0; padding: 0;">
-      7.64x speedup on 8 workers (95.5% scaling efficiency on I/O-sleep tasks) under ThreadExecutor.
+      7.64x speedup on 8 workers (95.5% efficiency on I/O-sleep tasks, Windows 11, 24 logical cores) under ThreadExecutor.
     </div>
   </foreignObject>
 

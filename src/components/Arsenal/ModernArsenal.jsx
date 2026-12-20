@@ -28,14 +28,14 @@ const ARSENAL_ITEMS = [
     name: 'Cyclic Agentic Graphs & Sagas',
     category: 'SYSTEM RUNTIMES',
     level: 'SQLITE-BACKED (SINGLE-NODE)',
-    verification: 'Automated reverse compensation · Work-stealing · 322.55µs latency',
+    verification: 'Automated reverse compensation · Work-stealing · 322.55µs latency (Win 11, 24 cores)',
     project: 'Orchestration Engine',
   },
   {
     name: 'SQLite Write-Ahead Logging (WAL)',
     category: 'SECURITY & STORAGE',
     level: 'TRANSACTIONAL STORAGE ENGINE',
-    verification: '23,367 writes/s · 500-item chunk guards · Crash resilience',
+    verification: '23,367 writes/s (Win 11, 24 cores) · 500-item chunk guards · Crash resilience',
     project: 'Orchestration Engine & ValtSky',
   },
   {

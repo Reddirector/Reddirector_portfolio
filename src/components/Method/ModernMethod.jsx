@@ -15,7 +15,7 @@ const ARCHITECTURAL_PILLARS = [
     title: 'SQLite-Backed Orchestration',
     subtitle: 'Python Stdlib + SQLite WAL vs Celery / Redis Bloat',
     standardWay: 'Spinning up 4 heavyweight containers (Redis, RabbitMQ, Celery workers, Flower), 45+ external pip dependencies, fragile network partition handling.',
-    adityaWay: 'SQLite-backed workflow & graph engine in Python stdlib (single-node by default; multi-node modules are experimental). Cyclic reflection, SQLite-backed Sagas with automated rollback, and SQLite WAL throughput (23,367 w/s) with monotonic backoff.',
+    adityaWay: 'SQLite-backed workflow & graph engine in Python stdlib (single-node by default; multi-node modules are experimental). Cyclic reflection, SQLite-backed Sagas with automated rollback, and SQLite WAL throughput (23,367 w/s on Windows 11, 24 logical cores) with monotonic backoff.',
     metric: '0 External Deps',
     accent: 'red',
   },
@@ -41,8 +41,8 @@ const ARCHITECTURAL_PILLARS = [
 
 const BENCHMARK_DATA = [
   { metric: 'Orchestration Engine Unit Tests', standard: 'Typically 60-70%', aditya: '328/328 Passing (92.17% Linux CI Cov)', winner: 'aditya' },
-  { metric: 'Task Scheduling Overhead', standard: '12 - 25 ms (Celery/Redis)', aditya: '322.55 µs / task', winner: 'aditya' },
-  { metric: 'SQLite WAL Event Throughput', standard: '8,000 - 12,000 writes/s', aditya: '23,367 writes/s', winner: 'aditya' },
+  { metric: 'Task Scheduling Overhead (Win 11, 24 cores)', standard: '12 - 25 ms (Celery/Redis)', aditya: '322.55 µs / task', winner: 'aditya' },
+  { metric: 'SQLite WAL Event Throughput (Win 11, 24 cores)', standard: '8,000 - 12,000 writes/s', aditya: '23,367 writes/s', winner: 'aditya' },
   { metric: 'Cloud Storage RAM at 1.8GB Payload', standard: '380 - 620 MB RAM', aditya: '< 28 MB RAM (O(1) Bounded)', winner: 'aditya' },
   { metric: 'Telegram Vault Provisioning Speed', standard: '4-step manual BotFather (> 5 min)', aditya: '< 10 seconds (Direct MTProto)', winner: 'aditya' },
   { metric: 'External Dependencies Count', standard: '30 - 80 pip/npm packages', aditya: '0 (Python Stdlib / Dart)', winner: 'aditya' },

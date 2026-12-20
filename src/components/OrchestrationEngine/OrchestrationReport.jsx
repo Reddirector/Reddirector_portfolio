@@ -77,7 +77,7 @@ const ARCH_STAGES = [
     id: 'coord',
     step: '02',
     title: 'Single-Writer Coordinator',
-    subtitle: '322.55 µs/task · Zero-lock event loop',
+    subtitle: '322.55 µs/task (Win 11, 24 cores) · Zero-lock event loop',
     detail:
       'A single coordinator loop dispatches ready tasks to ThreadPoolExecutor, ProcessPoolExecutor, or asyncio runners, eliminating race conditions on state transitions.',
   },
@@ -85,7 +85,7 @@ const ARCH_STAGES = [
     id: 'wal',
     step: '03',
     title: 'SQLite WAL + Idempotency Key',
-    subtitle: '23,367 writes/s · Append-only task_events',
+    subtitle: '23,367 writes/s (Win 11, 24 cores) · Append-only task_events',
     detail:
       'Every transition, serialized input, and output commits to SQLite WAL before in-memory state advances. Each task carries a deterministic length-prefixed sha256 idempotency_key.',
   },
@@ -105,7 +105,7 @@ const BENCHMARK_ROWS = [
   { suite: 'Retry-Dup: Crash After Commit (C)', before: '20/20 duplicated (2 rows/trial)', upgraded: '20/20 deduplicated (1 row, 1 rejected)' },
   { suite: 'RegenBench G8: Exact Replay (D0)', before: '30/30 dup at CP-B1, B2, C, E', upgraded: '0/30 dup across all 6 crash points' },
   { suite: 'RegenBench G8: Synthetic Drift (D1–D5)', before: '30/30 dup at CP-B2 & CP-C', upgraded: '0/30 dup with key; 30/30 safe halt' },
-  { suite: 'RegenBench G8: Changed Action (N1–N3)', before: '0 false blocks (naive execution)', upgraded: 'key: 30/30 false_block · halt: 30/30 safe halt' },
+  { suite: 'RegenBench G8: Changed Payload (N1–N2) & Repeat (N3)', before: '0 blocks (naive execution)', upgraded: 'key: 30/30 blocked/variant · halt: 30/30 safe halt' },
 ]
 
 const REAL_WORLD_SNIPPET = `from orchestration_engine import WorkflowBuilder, RetryPolicy, resolve_in_doubt, run_workflow
@@ -178,7 +178,7 @@ export default function OrchestrationEngineReport({ onBackToHome, onNavigateProj
           status: 'FALSE BLOCK (TRADEOFF)',
           rows: '1 row (new action blocked)',
           saga: 'Key-only server',
-          note: 'Because Task.idempotency_key stays constant for the step, a key-only server rejects the drifted action (30/30 false_block in G8 N1–N3).',
+          note: 'Because Task.idempotency_key stays constant for the step, a key-only server rejects the changed action (30/30 blocked per variant in G8 N1–N3).',
         }
       }
       return {
@@ -273,8 +273,8 @@ export default function OrchestrationEngineReport({ onBackToHome, onNavigateProj
       <section className="grid grid-cols-2 sm:grid-cols-4 gap-px border-[1.5px] border-black bg-black">
         {[
           ['v1.2.0', 'PyPI · 0 runtime deps · 159 exports'],
-          ['322.55 µs', 'Coordinator latency/task'],
-          ['23,367 /s', 'SQLite WAL write rate'],
+          ['322.55 µs', 'Coordinator latency/task (Win 11, 24 cores)'],
+          ['23,367 /s', 'SQLite WAL write rate (Win 11, 24 cores)'],
           ['0 / 5,400', 'G8 exact-replay duplicates'],
         ].map(([val, lbl]) => (
           <div key={lbl} className="bg-white p-4 sm:p-5">
@@ -284,7 +284,10 @@ export default function OrchestrationEngineReport({ onBackToHome, onNavigateProj
         ))}
       </section>
       <p className="font-mono text-[0.65rem] text-black/60">
-        Single machine (Windows 11, 24 logical cores, Python 3.12.16), synthetic workload (<code>benchmarks/run_all.py</code>) · 328/328 Linux CI tests passing (92.17% cov).
+        Single machine (Windows 11, 24 logical cores, Python 3.12.16), synthetic workload (<code>benchmarks/run_all.py</code>) · 328/328 Linux CI tests passing (92.17% cov).{' '}
+        <a href="https://github.com/Reddirector/Orchestration_Engine/blob/main/docs/performance.md" target="_blank" rel="noreferrer" className="underline text-[#C8102E] hover:text-black">
+          Benchmarks (Linux vs Windows) ↗
+        </a>
       </p>
 
       {/* 3 Core Upgrades */}
@@ -507,7 +510,7 @@ export default function OrchestrationEngineReport({ onBackToHome, onNavigateProj
             What I Measured (G8 &amp; G8c Key-Scope Trade-Off)
           </p>
           <p className="font-serif text-sm leading-relaxed text-black/80">
-            Crashes and timeouts can duplicate side effects. Forwarding <code className="bg-black/5 px-1 font-mono text-xs">task.idempotency_key</code> prevents duplicates on identical and reworded retries (0/180 dups at CP-B2/CP-C) but blocks genuinely changed requests at the same step (90/90). Opt-in <code className="bg-black/5 px-1 font-mono text-xs">task.idempotency_key_for(payload)</code> lowers changed-request blocks to 30/90 while allowing 90/180 reworded duplicates; <code className="bg-black/5 px-1 font-mono text-xs">task.idempotency_key_for(stable_id)</code> achieves 0/180 dups and 0/90 blocks when the caller supplies intent.
+            Crashes and timeouts can duplicate side effects. On <code className="bg-black/5 px-1 font-mono text-xs">CHANGED</code> (<code className="bg-black/5 px-1 font-mono text-xs">N1+N2</code>, 60 changed-payload trials at CP-B2/CP-C), forwarding <code className="bg-black/5 px-1 font-mono text-xs">task.idempotency_key</code> prevents duplicates on identical/reworded retries (<code className="bg-black/5 px-1 font-mono text-xs">0/180</code> on <code className="bg-black/5 px-1 font-mono text-xs">D1–D5</code>) but silently drops all 60/60 changed payloads. Opt-in <code className="bg-black/5 px-1 font-mono text-xs">task.idempotency_key_for(payload)</code> passes 60/60 changed payloads through (<code className="bg-black/5 px-1 font-mono text-xs">0/60</code> drops) while allowing 90/180 reworded duplicates and deduplicating 30/30 explicit identical-payload repeats (<code className="bg-black/5 px-1 font-mono text-xs">N3</code>). Using <code className="bg-black/5 px-1 font-mono text-xs">task.idempotency_key_for(stable_id)</code> passes 60/60 <code className="bg-black/5 px-1 font-mono text-xs">CHANGED</code> and 30/30 <code className="bg-black/5 px-1 font-mono text-xs">N3</code> with 0/180 duplicates only because the harness supplies the correct <code className="bg-black/5 px-1 font-mono text-xs">intent_id</code> (an oracle).
           </p>
           <div className="flex flex-wrap gap-4 font-mono text-[0.68rem]">
             <a href="https://github.com/Reddirector/Orchestration_Engine/blob/main/benchmarks/regenbench/docs/G8_RESULTS.md" target="_blank" rel="noreferrer" className="underline text-[#C8102E] hover:text-black">

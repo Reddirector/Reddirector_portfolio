@@ -129,7 +129,7 @@ const SKILLS_DATA = [
     color: '#E5484D',
     color2: '#58E3A8',
     icon: `<svg viewBox="0 0 128 128" width="56" height="56"><rect x="24" y="16" width="80" height="96" rx="8" fill="#1C1819" stroke="#E5484D" stroke-width="4"/><line x1="38" y1="38" x2="90" y2="38" stroke="#58E3A8" stroke-width="4"/><line x1="38" y1="56" x2="90" y2="56" stroke="#FFF" stroke-width="4"/><line x1="38" y1="74" x2="75" y2="74" stroke="#FFF" stroke-width="4"/><line x1="38" y1="92" x2="85" y2="92" stroke="#E5484D" stroke-width="4"/></svg>`,
-    desc: 'Write-ahead SQLite WAL persistence (23,367 writes/sec) committed to disk prior to in-memory state mutation.'
+    desc: 'Write-ahead SQLite WAL persistence (23,367 writes/sec on Windows 11, 24 logical cores) committed prior to in-memory mutation.'
   },
   {
     id: 'api-design',
@@ -156,7 +156,7 @@ const SKILLS_DATA = [
     color: '#E5484D',
     color2: '#58E3A8',
     icon: `<svg viewBox="0 0 128 128" width="56" height="56"><rect x="18" y="20" width="92" height="18" rx="4" fill="#387EB8"/><rect x="18" y="44" width="92" height="18" rx="4" fill="#E5484D"/><rect x="18" y="68" width="92" height="18" rx="4" fill="#F7DF1E"/><rect x="18" y="92" width="92" height="18" rx="4" fill="#58E3A8"/></svg>`,
-    desc: '7.64x speedup on 8 workers (95.5% scaling efficiency on I/O-sleep tasks) under ThreadExecutor.'
+    desc: '7.64x speedup on 8 workers (95.5% efficiency on I/O-sleep tasks, Windows 11, 24 logical cores) under ThreadExecutor.'
   },
   {
     id: 'sae',
