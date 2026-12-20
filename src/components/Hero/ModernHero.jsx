@@ -5,7 +5,7 @@ const CLI_SNIPPETS = [
     id: 'pip',
     label: 'pip (PyPI)',
     cmd: 'pip install orchestration-engine',
-    desc: 'Python 3.10+ stdlib distributed workflow engine',
+    desc: 'Python 3.12+ stdlib workflow engine (SQLite-backed)',
   },
   {
     id: 'apk',
@@ -157,10 +157,10 @@ export default function ModernHero({ onExploreWork, onOpenDossier }) {
               <div className="mt-4 grid grid-cols-2 gap-4">
                 <div className="rounded border border-white/5 bg-white/[0.02] p-3">
                   <div className="font-mono text-2xl font-bold tracking-tight text-white">
-                    301<span className="text-emerald-400 text-lg">/301</span>
+                    328<span className="text-emerald-400 text-lg">/328</span>
                   </div>
                   <div className="font-mono text-[0.62rem] uppercase tracking-wider text-white/50 mt-1">
-                    Orchestration Tests (92.35% Cov)
+                    Orchestration Tests (92.17% Cov)
                   </div>
                 </div>
 
@@ -175,7 +175,7 @@ export default function ModernHero({ onExploreWork, onOpenDossier }) {
 
                 <div className="rounded border border-white/5 bg-white/[0.02] p-3">
                   <div className="font-mono text-2xl font-bold tracking-tight text-amber-400">
-                    627 <span className="text-sm font-normal text-white/60">µs</span>
+                    322.55 <span className="text-sm font-normal text-white/60">µs</span>
                   </div>
                   <div className="font-mono text-[0.62rem] uppercase tracking-wider text-white/50 mt-1">
                     Task Coordinator Scheduling
@@ -184,7 +184,7 @@ export default function ModernHero({ onExploreWork, onOpenDossier }) {
 
                 <div className="rounded border border-white/5 bg-white/[0.02] p-3">
                   <div className="font-mono text-2xl font-bold tracking-tight text-purple-400">
-                    44,730<span className="text-sm font-normal text-white/60">/s</span>
+                    23,367<span className="text-sm font-normal text-white/60">/s</span>
                   </div>
                   <div className="font-mono text-[0.62rem] uppercase tracking-wider text-white/50 mt-1">
                     SQLite WAL Write Throughput

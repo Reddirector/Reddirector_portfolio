@@ -13,7 +13,7 @@ I build task systems and run model experiments. I’m interested in how software
 
 ### Orchestration Engine
 
-A fault-tolerant, zero-dependency distributed workflow and agentic graph orchestration engine built entirely in the Python 3.10+ standard library. Features cyclic reflection graphs with SQLite thread checkpointing, distributed Sagas with backward compensating rollback, O(1) constant-memory streaming with SQLite disk spooling, multi-node Change Data Capture (CDC) replication, content-addressable incremental task evaluation, distributed work-stealing, multi-tenant fair-share quotas, and self-healing watchdog supervision without Redis, RabbitMQ, or Celery. Verified across 298 passing automated tests (92.60% coverage) and 158 frozen public API symbols.
+A fault-tolerant, zero-dependency workflow and agentic graph orchestration engine built in the Python 3.12+ standard library (SQLite-backed, single-node by default; multi-node modules are experimental stdlib HTTP). Features cyclic reflection graphs with SQLite thread checkpointing, SQLite-backed Sagas with backward compensating rollback, O(1) constant-memory streaming with SQLite disk spooling, experimental multi-node Change Data Capture (CDC) replication, content-addressable incremental task evaluation, SQLite-backed work-stealing, multi-tenant fair-share quotas, and self-healing watchdog supervision without Redis, RabbitMQ, or Celery. Verified across 328 passing automated Linux CI tests (92.17% coverage) and 159 frozen public API symbols.
 
 ### SAE Reproduction
 

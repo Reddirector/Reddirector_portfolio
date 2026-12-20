@@ -21,11 +21,11 @@ export const content = {
       ink: 'light',
       short:
         'Zero-dependency workflow & agentic graph engine in Python stdlib—upgraded with durable task.inputs recovery, sha256 idempotency keys, and IN_DOUBT Saga halts.',
-      detail: '0/5,400 RegenBench G8 duplicates · 627 µs latency · 44,730 writes/s WAL.',
+      detail: '0/5,400 G8 exact-replay dups · 322.55 µs latency · 23,367 writes/s WAL.',
       link: 'https://github.com/Reddirector/Orchestration_Engine',
       pypi: 'https://pypi.org/project/orchestration-engine/',
       docs: 'https://reddirector.github.io/Orchestration_Engine/',
-      release: 'https://github.com/Reddirector/Orchestration_Engine/releases/tag/v1.0.0',
+      release: 'https://github.com/Reddirector/Orchestration_Engine/releases/tag/v1.2.0',
       install: 'pip install orchestration-engine',
     },
     {
@@ -55,15 +55,15 @@ export const content = {
     },
   ],
   metrics: [
-    { value: 301, suffix: '/301', label: 'orchestration tests passing (92.35% cov)' },
-    { value: 627, suffix: ' µs', label: 'coordinator scheduling latency per task' },
-    { value: 44730, suffix: '/s', label: 'SQLite WAL event write throughput' },
-    { value: 7.86, suffix: 'x', label: 'concurrency speedup (8 workers, 98.2% eff)' },
+    { value: 328, suffix: '/328', label: 'Linux CI tests passing (92.17% cov)' },
+    { value: 322.55, suffix: ' µs', label: 'coordinator latency/task (synthetic)' },
+    { value: 23367, suffix: '/s', label: 'SQLite WAL write rate (synthetic)' },
+    { value: 7.64, suffix: 'x', label: 'I/O-sleep scaling (8 workers, 95.5% eff)' },
   ],
   now: [
     {
-      name: 'Orchestration Engine v1.0.0+',
-      text: 'Persisted task.inputs across resume_run(), deterministic sha256 idempotency keys (0/30 G8 duplicates), and IN_DOUBT Saga halts.',
+      name: 'Orchestration Engine v1.2.0',
+      text: 'Opt-in Task.idempotency_key_for(intent), G8c key-scope evaluation, multi-process crash-recovery demo, and 328/328 Linux CI tests.',
     },
     {
       name: 'ValtSky v2.1.0',
