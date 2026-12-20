@@ -67,10 +67,10 @@ export default function ModernProjects({ onOpenDossier }) {
                   {/* Telemetry pill row */}
                   <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-[0.68rem]">
                     <div className="rounded border border-white/5 bg-white/[0.02] p-2 text-white/70">
-                      LATENCY: <strong className="text-white">627 µs/task</strong>
+                      LATENCY: <strong className="text-white">322.55 µs/task</strong>
                     </div>
                     <div className="rounded border border-white/5 bg-white/[0.02] p-2 text-white/70">
-                      WAL THROUGHPUT: <strong className="text-emerald-400">44,730 w/s</strong>
+                      WAL THROUGHPUT: <strong className="text-emerald-400">23,367 w/s</strong>
                     </div>
                     <div className="rounded border border-white/5 bg-white/[0.02] p-2 text-white/70">
                       G8 REPLAY DUPS: <strong className="text-cyan-400">0 / 30 (6 CPs)</strong>
