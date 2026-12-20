@@ -25,8 +25,8 @@ export const STORY = {
     },
   ],
   stats: [
-    { value: 'v1.0.0', label: 'Orchestration Engine (PyPI)' },
-    { value: '301', label: 'Engine tests (92.35% cov)' },
+    { value: 'v1.2.0', label: 'Orchestration Engine (PyPI)' },
+    { value: '328', label: 'Engine tests (92.17% Linux CI cov)' },
     { value: '122/122', label: 'ValtSky v2.2 test suites' },
   ],
 }
@@ -95,8 +95,8 @@ export const STACK_GROUPS = [
 
 export const MILESTONES = [
   {
-    title: 'Orchestration Engine v1.0.0 published on PyPI',
-    detail: 'Zero runtime dependencies, 301 passing tests (92.35% coverage), 158 exports, crash recovery, and distributed Sagas.',
+    title: 'Orchestration Engine v1.2.0 published on PyPI',
+    detail: 'Zero runtime dependencies, 328 passing Linux CI tests (92.17% coverage), 159 exports, crash recovery, and SQLite-backed Sagas (single-node by default; multi-node modules are experimental).',
     tag: 'Shipped',
   },
   {

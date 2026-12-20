@@ -77,7 +77,7 @@ const ARCH_STAGES = [
     id: 'coord',
     step: '02',
     title: 'Single-Writer Coordinator',
-    subtitle: '627 µs/task · Zero-lock event loop',
+    subtitle: '322.55 µs/task · Zero-lock event loop',
     detail:
       'A single coordinator loop dispatches ready tasks to ThreadPoolExecutor, ProcessPoolExecutor, or asyncio runners, eliminating race conditions on state transitions.',
   },
@@ -85,7 +85,7 @@ const ARCH_STAGES = [
     id: 'wal',
     step: '03',
     title: 'SQLite WAL + Idempotency Key',
-    subtitle: '44,730 writes/s · Append-only task_events',
+    subtitle: '23,367 writes/s · Append-only task_events',
     detail:
       'Every transition, serialized input, and output commits to SQLite WAL before in-memory state advances. Each task carries a deterministic length-prefixed sha256 idempotency_key.',
   },
@@ -100,9 +100,9 @@ const ARCH_STAGES = [
 ]
 
 const BENCHMARK_ROWS = [
-  { suite: 'Retry-Dup: Timeout (B)', before: '20/20 duplicated (3 rows/trial)', upgraded: '20/20 exact once (1 row, 2 rejected)' },
+  { suite: 'Retry-Dup: Timeout (B)', before: '20/20 duplicated (3 rows/trial)', upgraded: '20/20 deduplicated (1 row, 2 rejected)' },
   { suite: 'Retry-Dup: Crash Before Commit (D)', before: '20/20 failed (KeyError: inputs)', upgraded: '20/20 recovered (1 row, attempts=2)' },
-  { suite: 'Retry-Dup: Crash After Commit (C)', before: '20/20 duplicated (2 rows/trial)', upgraded: '20/20 exact once (1 row, 1 rejected)' },
+  { suite: 'Retry-Dup: Crash After Commit (C)', before: '20/20 duplicated (2 rows/trial)', upgraded: '20/20 deduplicated (1 row, 1 rejected)' },
   { suite: 'RegenBench G8: Exact Replay (D0)', before: '30/30 dup at CP-B1, B2, C, E', upgraded: '0/30 dup across all 6 crash points' },
   { suite: 'RegenBench G8: Synthetic Drift (D1–D5)', before: '30/30 dup at CP-B2 & CP-C', upgraded: '0/30 dup with key; 30/30 safe halt' },
   { suite: 'RegenBench G8: Changed Action (N1–N3)', before: '0 false blocks (naive execution)', upgraded: 'key: 30/30 false_block · halt: 30/30 safe halt' },
@@ -272,9 +272,9 @@ export default function OrchestrationEngineReport({ onBackToHome, onNavigateProj
       {/* Metrics */}
       <section className="grid grid-cols-2 sm:grid-cols-4 gap-px border-[1.5px] border-black bg-black">
         {[
-          ['v1.0.0+', 'PyPI · 0 runtime deps'],
-          ['627 µs', 'Coordinator latency/task'],
-          ['44,730 /s', 'SQLite WAL write rate'],
+          ['v1.2.0', 'PyPI · 0 runtime deps · 159 exports'],
+          ['322.55 µs', 'Coordinator latency/task'],
+          ['23,367 /s', 'SQLite WAL write rate'],
           ['0 / 5,400', 'G8 exact-replay duplicates'],
         ].map(([val, lbl]) => (
           <div key={lbl} className="bg-white p-4 sm:p-5">
@@ -283,6 +283,9 @@ export default function OrchestrationEngineReport({ onBackToHome, onNavigateProj
           </div>
         ))}
       </section>
+      <p className="font-mono text-[0.65rem] text-black/60">
+        Single machine (Windows 11, 24 logical cores, Python 3.12.16), synthetic workload (<code>benchmarks/run_all.py</code>) · 328/328 Linux CI tests passing (92.17% cov).
+      </p>
 
       {/* 3 Core Upgrades */}
       <section className="grid gap-6 md:grid-cols-3">
@@ -497,6 +500,26 @@ export default function OrchestrationEngineReport({ onBackToHome, onNavigateProj
               <div className="mt-0.5 text-black/75 truncate" title={cmd}>{cmd}</div>
             </div>
           ))}
+        </div>
+
+        <div className="border-[1.5px] border-black bg-white p-5 space-y-2">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#C8102E]">
+            What I Measured (G8 &amp; G8c Key-Scope Trade-Off)
+          </p>
+          <p className="font-serif text-sm leading-relaxed text-black/80">
+            Crashes and timeouts can duplicate side effects. Forwarding <code className="bg-black/5 px-1 font-mono text-xs">task.idempotency_key</code> prevents duplicates on identical and reworded retries (0/180 dups at CP-B2/CP-C) but blocks genuinely changed requests at the same step (90/90). Opt-in <code className="bg-black/5 px-1 font-mono text-xs">task.idempotency_key_for(payload)</code> lowers changed-request blocks to 30/90 while allowing 90/180 reworded duplicates; <code className="bg-black/5 px-1 font-mono text-xs">task.idempotency_key_for(stable_id)</code> achieves 0/180 dups and 0/90 blocks when the caller supplies intent.
+          </p>
+          <div className="flex flex-wrap gap-4 font-mono text-[0.68rem]">
+            <a href="https://github.com/Reddirector/Orchestration_Engine/blob/main/benchmarks/regenbench/docs/G8_RESULTS.md" target="_blank" rel="noreferrer" className="underline text-[#C8102E] hover:text-black">
+              G8_RESULTS.md ↗
+            </a>
+            <a href="https://github.com/Reddirector/Orchestration_Engine/blob/main/docs/demos/crash_recovery_output.txt" target="_blank" rel="noreferrer" className="underline text-[#C8102E] hover:text-black">
+              Crash Recovery Demo Output ↗
+            </a>
+          </div>
+          <p className="font-mono text-[0.62rem] text-black/60">
+            Limitations: Synthetic drift, mock server, 30 trials per variant, single node — not real-world drift rates. AI-assisted development with human design decisions, code review, and automated quality gates.
+          </p>
         </div>
       </section>
 
