@@ -178,7 +178,7 @@ export default function ModernHero({ onExploreWork, onOpenDossier }) {
                     322.55 <span className="text-sm font-normal text-white/60">µs</span>
                   </div>
                   <div className="font-mono text-[0.62rem] uppercase tracking-wider text-white/50 mt-1">
-                    Task Coordinator Scheduling
+                    Task Scheduling (Win 11, 24 cores)
                   </div>
                 </div>
 
@@ -187,7 +187,7 @@ export default function ModernHero({ onExploreWork, onOpenDossier }) {
                     23,367<span className="text-sm font-normal text-white/60">/s</span>
                   </div>
                   <div className="font-mono text-[0.62rem] uppercase tracking-wider text-white/50 mt-1">
-                    SQLite WAL Write Throughput
+                    SQLite WAL Writes (Win 11, 24 cores)
                   </div>
                 </div>
               </div>
