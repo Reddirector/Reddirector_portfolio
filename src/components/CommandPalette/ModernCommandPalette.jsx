@@ -19,7 +19,7 @@ export default function ModernCommandPalette({ isOpen, onClose, onSelectAction }
     { id: 'now', label: 'Jump to Active Ledger (04)', group: 'Sections', action: () => document.querySelector('#now')?.scrollIntoView({ behavior: 'smooth' }) },
     { id: 'contact', label: 'Jump to Epilogue & Contact (05)', group: 'Sections', action: () => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) },
     { id: 'copy-pip', label: 'Copy: pip install orchestration-engine', group: 'Quick Actions', action: () => navigator.clipboard?.writeText('pip install orchestration-engine') },
-    { id: 'copy-email', label: 'Copy: adityasingh6430@gmail.com', group: 'Quick Actions', action: () => navigator.clipboard?.writeText('adityasingh6430@gmail.com') },
+    { id: 'copy-email', label: 'Copy: adityakumarks2008@gmail.com', group: 'Quick Actions', action: () => navigator.clipboard?.writeText('adityakumarks2008@gmail.com') },
     { id: 'github', label: 'Open GitHub (@Reddirector)', group: 'External', action: () => window.open('https://github.com/Reddirector', '_blank') },
   ]
 

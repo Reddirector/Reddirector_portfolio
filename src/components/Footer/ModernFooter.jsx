@@ -6,7 +6,7 @@ export default function ModernFooter() {
 
   const copyEmail = () => {
     if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText('adityasingh6430@gmail.com').then(() => {
+      navigator.clipboard.writeText('adityakumarks2008@gmail.com').then(() => {
         setCopiedEmail(true)
         clearTimeout(timer.current)
         timer.current = setTimeout(() => setCopiedEmail(false), 2500)
