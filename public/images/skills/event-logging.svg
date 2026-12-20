@@ -42,7 +42,7 @@
   <!-- Description -->
   <foreignObject x="28" y="126" width="384" height="96">
     <div xmlns="http://www.w3.org/1999/xhtml" style="color: rgba(255,255,255,0.72); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; line-height: 1.55; margin: 0; padding: 0;">
-      Write-ahead SQLite WAL persistence (44,730 writes/sec) committed to disk prior to in-memory state mutation.
+      Write-ahead SQLite WAL persistence (23,367 writes/sec) committed to disk prior to in-memory state mutation.
     </div>
   </foreignObject>
 
