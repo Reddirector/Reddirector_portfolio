@@ -157,10 +157,10 @@ export default function ModernHero({ onExploreWork, onOpenDossier }) {
               <div className="mt-4 grid grid-cols-2 gap-4">
                 <div className="rounded border border-white/5 bg-white/[0.02] p-3">
                   <div className="font-mono text-2xl font-bold tracking-tight text-white">
-                    328<span className="text-emerald-400 text-lg">/328</span>
+                    340<span className="text-emerald-400 text-lg">/340</span>
                   </div>
                   <div className="font-mono text-[0.62rem] uppercase tracking-wider text-white/50 mt-1">
-                    Orchestration Tests (92.17% Cov)
+                    Orchestration Tests (92.15% Cov)
                   </div>
                 </div>
 

@@ -21,7 +21,7 @@ const ARSENAL_ITEMS = [
     name: 'Python 3.12+ Stdlib Internals',
     category: 'SYSTEM RUNTIMES',
     level: 'ZERO THIRD-PARTY DEPS',
-    verification: '328/328 Linux CI Tests · 159 Frozen Exports · 92.17% Cov',
+    verification: '340/340 Linux CI Tests · 159 Frozen Exports · 92.15% Cov',
     project: 'Orchestration Engine',
   },
   {

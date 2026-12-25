@@ -147,7 +147,7 @@ const SKILLS_DATA = [
     color: '#0A9EDC',
     color2: '#24D68A',
     icon: `<svg viewBox="0 0 128 128" width="56" height="56"><circle cx="64" cy="64" r="48" fill="#0A9EDC"/><polyline points="40,64 56,80 88,48" stroke="#FFF" stroke-width="8" fill="none" stroke-linecap="round"/></svg>`,
-    desc: '328 automated Linux CI tests (100% pass rate) and 92.17% line coverage.'
+    desc: '340 automated Linux CI tests (100% pass rate) and 92.15% line coverage.'
   },
   {
     id: 'concurrency',

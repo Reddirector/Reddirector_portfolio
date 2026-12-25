@@ -25,7 +25,7 @@ export const content = {
       link: 'https://github.com/Reddirector/Orchestration_Engine',
       pypi: 'https://pypi.org/project/orchestration-engine/',
       docs: 'https://reddirector.github.io/Orchestration_Engine/',
-      release: 'https://github.com/Reddirector/Orchestration_Engine/releases/tag/v1.2.0',
+      release: 'https://github.com/Reddirector/Orchestration_Engine/releases/tag/v1.2.1',
       install: 'pip install orchestration-engine',
     },
     {
@@ -55,15 +55,15 @@ export const content = {
     },
   ],
   metrics: [
-    { value: 328, suffix: '/328', label: 'Linux CI tests passing (92.17% cov)' },
+    { value: 340, suffix: '/340', label: 'Linux CI tests passing (92.15% cov)' },
     { value: 322.55, suffix: ' µs', label: 'coordinator latency/task (Win 11, 24 cores)' },
     { value: 23367, suffix: '/s', label: 'SQLite WAL write rate (Win 11, 24 cores)' },
     { value: 7.64, suffix: 'x', label: 'I/O-sleep scaling (8 workers, 95.5% eff, Win 11)' },
   ],
   now: [
     {
-      name: 'Orchestration Engine v1.2.0',
-      text: 'Opt-in Task.idempotency_key_for(intent), G8c key-scope evaluation, multi-process crash-recovery demo, and 328/328 Linux CI tests.',
+      name: 'Orchestration Engine v1.2.1',
+      text: 'G8/G8c key-scope docs, Stage 8 timeout characterization & process-tree kills (H6), supervisor halt safety (H8), DLQ/lease/circuit-breaker leak fixes, and 340/340 Linux CI tests.',
     },
     {
       name: 'ValtSky v2.1.0',
