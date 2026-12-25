@@ -272,7 +272,7 @@ export default function OrchestrationEngineReport({ onBackToHome, onNavigateProj
       {/* Metrics */}
       <section className="grid grid-cols-2 sm:grid-cols-4 gap-px border-[1.5px] border-black bg-black">
         {[
-          ['v1.2.0', 'PyPI · 0 runtime deps · 159 exports'],
+          ['v1.2.1', 'PyPI · 0 runtime deps · 159 exports'],
           ['322.55 µs', 'Coordinator latency/task (Win 11, 24 cores)'],
           ['23,367 /s', 'SQLite WAL write rate (Win 11, 24 cores)'],
           ['0 / 5,400', 'G8 exact-replay duplicates'],
@@ -284,7 +284,7 @@ export default function OrchestrationEngineReport({ onBackToHome, onNavigateProj
         ))}
       </section>
       <p className="font-mono text-[0.65rem] text-black/60">
-        Single machine (Windows 11, 24 logical cores, Python 3.12.16), synthetic workload (<code>benchmarks/run_all.py</code>) · 328/328 Linux CI tests passing (92.17% cov).{' '}
+        Single machine (Windows 11, 24 logical cores, Python 3.12.16), synthetic workload (<code>benchmarks/run_all.py</code>) · 340/340 Linux CI tests passing (92.15% cov).{' '}
         <a href="https://github.com/Reddirector/Orchestration_Engine/blob/main/docs/performance.md" target="_blank" rel="noreferrer" className="underline text-[#C8102E] hover:text-black">
           Benchmarks (Linux vs Windows) ↗
         </a>
@@ -518,6 +518,12 @@ export default function OrchestrationEngineReport({ onBackToHome, onNavigateProj
             </a>
             <a href="https://github.com/Reddirector/Orchestration_Engine/blob/main/docs/demos/crash_recovery_output.txt" target="_blank" rel="noreferrer" className="underline text-[#C8102E] hover:text-black">
               Crash Recovery Demo Output ↗
+            </a>
+            <a href="https://reddirector.github.io/Orchestration_Engine/walkthrough/timeout-path/" target="_blank" rel="noreferrer" className="underline text-[#C8102E] hover:text-black">
+              Timeout Path Walkthrough (Stage 8) ↗
+            </a>
+            <a href="https://github.com/Reddirector/Orchestration_Engine/blob/main/docs/decisions/016-timeout-side-effects.md" target="_blank" rel="noreferrer" className="underline text-[#C8102E] hover:text-black">
+              ADR 016 ↗
             </a>
           </div>
           <p className="font-mono text-[0.62rem] text-black/60">

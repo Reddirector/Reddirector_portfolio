@@ -42,7 +42,7 @@
   <!-- Description -->
   <foreignObject x="28" y="126" width="384" height="96">
     <div xmlns="http://www.w3.org/1999/xhtml" style="color: rgba(255,255,255,0.72); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; line-height: 1.55; margin: 0; padding: 0;">
-      328 automated Linux CI tests (100% pass rate) and 92.17% line coverage.
+      340 automated Linux CI tests (100% pass rate) and 92.15% line coverage.
     </div>
   </foreignObject>
 

@@ -25,8 +25,8 @@ export const STORY = {
     },
   ],
   stats: [
-    { value: 'v1.2.0', label: 'Orchestration Engine (PyPI)' },
-    { value: '328', label: 'Engine tests (92.17% Linux CI cov)' },
+    { value: 'v1.2.1', label: 'Orchestration Engine (PyPI)' },
+    { value: '340', label: 'Engine tests (92.15% Linux CI cov)' },
     { value: '122/122', label: 'ValtSky v2.2 test suites' },
   ],
 }
@@ -95,8 +95,8 @@ export const STACK_GROUPS = [
 
 export const MILESTONES = [
   {
-    title: 'Orchestration Engine v1.2.0 published on PyPI',
-    detail: 'Zero runtime dependencies, 328 passing Linux CI tests (92.17% coverage), 159 exports, crash recovery, and SQLite-backed Sagas (single-node by default; multi-node modules are experimental).',
+    title: 'Orchestration Engine v1.2.1 (PyPI) & Stage 8 timeout hardening (main)',
+    detail: 'Zero runtime dependencies, 340 passing Linux CI tests (92.15% coverage), 159 exports, process-tree timeout kills (H6), supervisor halt safety (H8), DLQ/lease/circuit-breaker leak fixes, and SQLite-backed Sagas (single-node by default; multi-node modules are experimental).',
     tag: 'Shipped',
   },
   {

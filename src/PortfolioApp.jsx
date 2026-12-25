@@ -837,7 +837,7 @@ function OeVisualHalo() {
 function ProjectVisual({ project, index, nextProject, advance, onOpenDetails }) {
   const visual = useRef(null), scene = useRef(null), starField = useRef(null), progressTrack = useRef(null), progressCount = useRef(null), transferSpark = useRef(null), touchStart = useRef(null), swiped = useRef(false)
   const proof = {
-    'Orchestration Engine': '328 / 328 tests · 92.17% cov',
+    'Orchestration Engine': '340 / 340 tests · 92.15% cov',
     'SAE Reproduction': '0.897562 validation similarity',
     'ValtSky': '53 / 53 Automated Tests · < 28MB RAM',
   }[project.name]
